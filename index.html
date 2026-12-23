@@ -180,16 +180,14 @@
 
 </article>
 <article class="feature ">
-  <h4>Electrum seeds <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>Electrum seeds </h4>
   <p>Restore and create Electrum standard and segwit seeds, with their extension; the type is found from the words.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Old Electrum (1.x) seeds, marked legacy <span class="badge new">new in 1.0.1</span>
-</h4>
-  <p>Old Electrum seeds restore with a clear LEGACY warning before they are kept.</p>
+  <h4>Old Electrum (1.x) seeds, marked legacy </h4>
+  <p>Old Electrum seeds, as words or as hex digits, restore with a clear LEGACY warning before they are kept.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
@@ -278,15 +276,13 @@
 
 </article>
 <article class="feature ">
-  <h4>Certificates you decide on <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>Certificates you decide on </h4>
   <p>A self-signed or unknown certificate is shown in full, as browsers do, and you trust or reject it once or always; Tools → Server certificates lists every decision.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#server-trust-model" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Servers on or off <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>Servers on or off </h4>
   <p>Turn a server off without removing it.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#server-trust-model" title="Where this comes from in the docs">docs ↗</a>
 
@@ -358,16 +354,21 @@
 
 </article>
 <article class="feature ">
-  <h4>Passport as a multisig key <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>Passport as a multisig key </h4>
   <p>The key read with the camera, the setup shown as QR codes for Passport, signing by QR.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Setup file to microSD <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>Setup file to microSD </h4>
   <p>Save a multisig&#x27;s setup file to a mounted card for Passport, Coldcard or Keystone; nothing is ever overwritten.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Existing wallets as keys <span class="badge new">new in 1.0.2</span>
+</h4>
+  <p>An open wallet&#x27;s seed, key file or hardware wallet can give a key to a new multisig vault; the wallet itself stays as it is.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
@@ -376,29 +377,25 @@
 <section class="area" id="f-hardware-wallets">
   <h3>Hardware wallets</h3>
   <div class="cards"><article class="feature ">
-  <h4>TAPSIGNER and SATSCHIP over NFC <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>TAPSIGNER and SATSCHIP over NFC </h4>
   <p>On a USB PC/SC reader: accounts, signing, messages and multisig keys; each card&#x27;s certificate chain checked to Coinkite&#x27;s factory root.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tapsigner-and-satscard" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>SATSCARD sweep <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>SATSCARD sweep </h4>
   <p>Read a SATSCARD without its code, then unseal and sweep it into a wallet.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tapsigner-and-satscard" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Tangem cards and rings <span class="badge new">new in 1.0.1</span>
-</h4>
-  <p>Accounts, signing, messages and multisig keys; any card of a backup set opens the same wallet. An optional genuineness check, over Tor if you like.</p>
+  <h4>Tangem cards and rings </h4>
+  <p>Accounts, signing, messages and multisig keys (at BIP87 paths, short enough for the card to sign with); any card of a backup set opens the same wallet. An optional genuineness check, over Tor if you like.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Devices on or off <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>Devices on or off </h4>
   <p>Turn off each device, the camera or NFC; what is off never runs. Turning one on is confirmed on the signer.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#hardware-wallets" title="Where this comes from in the docs">docs ↗</a>
 
@@ -407,15 +404,15 @@
 </section>
 <section class="area" id="f-builds">
   <h3>Builds</h3>
-  <div class="cards"><article class="feature next">
-  <h4>Reproducible builds <span class="badge next">next release</span>
+  <div class="cards"><article class="feature ">
+  <h4>Reproducible builds <span class="badge new">new in 1.0.2</span>
 </h4>
   <p>Two builds of one commit are the same, byte for byte, on any machine. <code>make verify</code> checks an app, a .dmg or a build folder against your own build; <code>make repro-check</code> builds a commit twice from nothing and compares every file.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
-<article class="feature next">
-  <h4>One command for every platform <span class="badge next">next release</span>
+<article class="feature ">
+  <h4>One command for every platform <span class="badge new">new in 1.0.2</span>
 </h4>
   <p>Plain <code>make</code> builds macOS, Linux and Windows in Docker; <code>make macos</code>, <code>make linux</code> and <code>make windows</code> one each.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
@@ -432,8 +429,7 @@
 
 </article>
 <article class="feature ">
-  <h4>Settings, redesigned <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>Settings, redesigned </h4>
   <p>A sidebar of sections, each a page of cards with a short description per setting.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
 
@@ -520,8 +516,7 @@
 
 </article>
 <article class="device">
-  <h4>TAPSIGNER, SATSCHIP <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>TAPSIGNER, SATSCHIP </h4>
   <p class="transport">NFC on a USB PC/SC reader</p>
   <div class="statuses"><a class="status none" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md#not-yet-run-on-a-real-device" title="">Not yet run on a real device</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: TAPSIGNER, SATSCARD">Emulator suite</a>
@@ -530,8 +525,7 @@
 
 </article>
 <article class="device">
-  <h4>SATSCARD (sweep) <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>SATSCARD (sweep) </h4>
   <p class="transport">NFC on a USB PC/SC reader</p>
   <div class="statuses"><a class="status none" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md#not-yet-run-on-a-real-device" title="">Not yet run on a real device</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: TAPSIGNER, SATSCARD">Emulator suite</a>
@@ -540,10 +534,9 @@
 
 </article>
 <article class="device">
-  <h4>Tangem cards and rings (firmware 4.39 to before 8.59) <span class="badge new">new in 1.0.1</span>
-</h4>
+  <h4>Tangem cards and rings (firmware 4.39 to before 8.59) </h4>
   <p class="transport">NFC on a USB PC/SC reader</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Foundation Passport, Tangem card: mainnet: a small payment from the Tangem wallet (made in Tangem&#x27;s app) to a 2-of-2 multisig of a Gallium Signer seed and Passport, then back from the multisig (signed on the signer and on Passport) to the Tangem wallet">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Tangem card: Gallium (2e8f5f0): a multisig made with Tangem and an existing wallet; a message signed with the Tangem wallet, a wrong access code refused">Tested on a real device</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
 
@@ -635,9 +628,10 @@
 <section id="new" class="band alt">
 <div class="wrap">
   <h2>What's new</h2>
-  <div class="releases"><article class="release next">
-  <header><h3>Next release</h3><span class="when">Built and in the repository; not yet in a release build.</span></header>
-  <ul><li class="feature"><span class="tag">New</span> Reproducible builds</li>
+  <div class="releases"><article class="release done">
+  <header><h3>Gallium 1.0.2</h3><span class="when">2026-12-23</span></header>
+  <ul><li class="feature"><span class="tag">New</span> Existing wallets as keys</li>
+<li class="feature"><span class="tag">New</span> Reproducible builds</li>
 <li class="feature"><span class="tag">New</span> One command for every platform</li>
 </ul>
 </article>
@@ -739,7 +733,7 @@ make macos      # dist/Gallium.app, signed ad hoc for this Mac
 make linux      # dist/linux-x86_64/ and dist/linux-aarch64/
 make windows    # dist/windows-x86_64/ and dist/windows-aarch64/
 make check      # formatting, clippy and the tests</code></pre>
-  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.1</code>.</p>
+  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.2</code>.</p>
 
   <div class="grid steps">
     <article>
