@@ -211,6 +211,41 @@
 </article>
 </div>
 </section>
+<section class="area" id="f-hardware-wallets">
+  <h3>Hardware wallets</h3>
+  <div class="cards"><article class="feature ">
+  <h4>Optional signing test <span class="badge new">new in 1.0.3</span>
+</h4>
+  <p>Before you send coins to a new wallet, let its hardware wallet sign a made-up payment back to the wallet: it can never be sent, and shows that the device can spend from it. It is explained first, and runs only if you choose to.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>TAPSIGNER and SATSCHIP over NFC </h4>
+  <p>On a USB PC/SC reader: accounts, signing, messages and multisig keys; each card&#x27;s certificate chain checked to Coinkite&#x27;s factory root.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tapsigner-and-satscard" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>SATSCARD sweep </h4>
+  <p>Read a SATSCARD without its code, then unseal and sweep it into a wallet.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tapsigner-and-satscard" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Tangem cards and rings </h4>
+  <p>Accounts, signing, messages and multisig keys (at BIP87 paths, short enough for the card to sign with); any card of a backup set opens the same wallet. An optional genuineness check, over Tor if you like.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Devices on or off </h4>
+  <p>Turn off each device, the camera or NFC; what is off never runs. Turning one on is confirmed on the signer.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#hardware-wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
 <section class="area" id="f-coin-control">
   <h3>Coin control</h3>
   <div class="cards"><article class="feature ">
@@ -366,38 +401,9 @@
 
 </article>
 <article class="feature ">
-  <h4>Existing wallets as keys <span class="badge new">new in 1.0.2</span>
-</h4>
+  <h4>Existing wallets as keys </h4>
   <p>An open wallet&#x27;s seed, key file or hardware wallet can give a key to a new multisig vault; the wallet itself stays as it is.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-</div>
-</section>
-<section class="area" id="f-hardware-wallets">
-  <h3>Hardware wallets</h3>
-  <div class="cards"><article class="feature ">
-  <h4>TAPSIGNER and SATSCHIP over NFC </h4>
-  <p>On a USB PC/SC reader: accounts, signing, messages and multisig keys; each card&#x27;s certificate chain checked to Coinkite&#x27;s factory root.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tapsigner-and-satscard" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-<article class="feature ">
-  <h4>SATSCARD sweep </h4>
-  <p>Read a SATSCARD without its code, then unseal and sweep it into a wallet.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tapsigner-and-satscard" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-<article class="feature ">
-  <h4>Tangem cards and rings </h4>
-  <p>Accounts, signing, messages and multisig keys (at BIP87 paths, short enough for the card to sign with); any card of a backup set opens the same wallet. An optional genuineness check, over Tor if you like.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-<article class="feature ">
-  <h4>Devices on or off </h4>
-  <p>Turn off each device, the camera or NFC; what is off never runs. Turning one on is confirmed on the signer.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#hardware-wallets" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 </div>
@@ -405,15 +411,13 @@
 <section class="area" id="f-builds">
   <h3>Builds</h3>
   <div class="cards"><article class="feature ">
-  <h4>Reproducible builds <span class="badge new">new in 1.0.2</span>
-</h4>
+  <h4>Reproducible builds </h4>
   <p>Two builds of one commit are the same, byte for byte, on any machine. <code>make verify</code> checks an app, a .dmg or a build folder against your own build; <code>make repro-check</code> builds a commit twice from nothing and compares every file.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>One command for every platform <span class="badge new">new in 1.0.2</span>
-</h4>
+  <h4>One command for every platform </h4>
   <p>Plain <code>make</code> builds macOS, Linux and Windows in Docker; <code>make macos</code>, <code>make linux</code> and <code>make windows</code> one each.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
 
@@ -447,7 +451,7 @@
   <div class="grid devices"><article class="device">
   <h4>Foundation Passport </h4>
   <p class="transport">Animated QR codes both ways, read with the Mac&#x27;s camera</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Foundation Passport, Tangem card: mainnet: a small payment from the Tangem wallet (made in Tangem&#x27;s app) to a 2-of-2 multisig of a Gallium Signer seed and Passport, then back from the multisig (signed on the signer and on Passport) to the Tangem wallet">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Foundation Passport, Tangem card: Gallium (1a8b4e3): the optional signing test; a new multisig of Tangem (&quot;+ Hardware wallet&quot;) and Passport (&quot;+ Existing wallet&quot;), its setup imported on Passport by QR; signed with Tangem and with Passport; coins received and sent">Tested on a real device</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#foundation-passport-pipe-7" title="Where this comes from in the docs">docs ↗</a>
 
@@ -536,7 +540,7 @@
 <article class="device">
   <h4>Tangem cards and rings (firmware 4.39 to before 8.59) </h4>
   <p class="transport">NFC on a USB PC/SC reader</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Tangem card: Gallium (2e8f5f0): a multisig made with Tangem and an existing wallet; a message signed with the Tangem wallet, a wrong access code refused">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Foundation Passport, Tangem card: Gallium (1a8b4e3): the optional signing test; a new multisig of Tangem (&quot;+ Hardware wallet&quot;) and Passport (&quot;+ Existing wallet&quot;), its setup imported on Passport by QR; signed with Tangem and with Passport; coins received and sent">Tested on a real device</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
 
@@ -629,6 +633,12 @@
 <div class="wrap">
   <h2>What's new</h2>
   <div class="releases"><article class="release done">
+  <header><h3>Gallium 1.0.3</h3><span class="when">2026-12-23</span></header>
+  <ul><li class="feature"><span class="tag">New</span> Optional signing test</li>
+<li class="fix"><span class="tag">Fixed</span> Nested segwit coins can be signed on TAPSIGNER and Tangem: the transaction now carries the script they need.</li>
+</ul>
+</article>
+<article class="release done">
   <header><h3>Gallium 1.0.2</h3><span class="when">2026-12-23</span></header>
   <ul><li class="feature"><span class="tag">New</span> Existing wallets as keys</li>
 <li class="feature"><span class="tag">New</span> Reproducible builds</li>
@@ -733,7 +743,7 @@ make macos      # dist/Gallium.app, signed ad hoc for this Mac
 make linux      # dist/linux-x86_64/ and dist/linux-aarch64/
 make windows    # dist/windows-x86_64/ and dist/windows-aarch64/
 make check      # formatting, clippy and the tests</code></pre>
-  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.2</code>.</p>
+  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.3</code>.</p>
 
   <div class="grid steps">
     <article>
