@@ -214,10 +214,16 @@
 <section class="area" id="f-hardware-wallets">
   <h3>Hardware wallets</h3>
   <div class="cards"><article class="feature ">
-  <h4>Optional signing test <span class="badge new">new in 1.0.3</span>
-</h4>
+  <h4>Optional signing test </h4>
   <p>Before you send coins to a new wallet, let its hardware wallet sign a made-up payment back to the wallet: it can never be sent, and shows that the device can spend from it. It is explained first, and runs only if you choose to.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Several Trezor wallets at once <span class="badge new">new in 1.0.4</span>
+</h4>
+  <p>A Trezor&#x27;s standard and passphrase wallets stay open side by side, each passphrase asked once; closing a wallet forgets its session. Old firmware is noticed, and you are asked to update it.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
@@ -451,7 +457,7 @@
   <div class="grid devices"><article class="device">
   <h4>Foundation Passport </h4>
   <p class="transport">Animated QR codes both ways, read with the Mac&#x27;s camera</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Foundation Passport, Tangem card: Gallium (1a8b4e3): the optional signing test; a new multisig of Tangem (&quot;+ Hardware wallet&quot;) and Passport (&quot;+ Existing wallet&quot;), its setup imported on Passport by QR; signed with Tangem and with Passport; coins received and sent">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Foundation Passport, Tangem card: Gallium (a2880c5): coins received and sent with a multisig of the two; then Wallet → Signing test… (1 sat, no fee) on both">Tested on a real device</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#foundation-passport-pipe-7" title="Where this comes from in the docs">docs ↗</a>
 
@@ -459,7 +465,7 @@
 <article class="device">
   <h4>BitBox02 </h4>
   <p class="transport">USB</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="BitBox02: everything">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="BitBox02: Gallium (0b8a6a6, after the USB fix): tested again, the signer did not crash once">Tested on a real device</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: BitBox02">Emulator suite</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#bitbox02-pipe-8" title="Where this comes from in the docs">docs ↗</a>
@@ -468,7 +474,7 @@
 <article class="device">
   <h4>Trezor Model One </h4>
   <p class="transport">USB</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Model One: everything; passphrase asked once">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Model One (firmware 1.12.1): Gallium (a2880c5): a wallet closed and opened again, a message signed; its passphrase asked when needed, a wrong one and an empty one refused">Tested on a real device</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
@@ -477,7 +483,7 @@
 <article class="device">
   <h4>Trezor Model T </h4>
   <p class="transport">USB</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Model T: everything; passphrase asked once">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Model T (updated to firmware 2.13.2): Gallium (1.0.4): all of the tests on 2.6.3 below again">Tested on a real device</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
@@ -540,7 +546,7 @@
 <article class="device">
   <h4>Tangem cards and rings (firmware 4.39 to before 8.59) </h4>
   <p class="transport">NFC on a USB PC/SC reader</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Foundation Passport, Tangem card: Gallium (1a8b4e3): the optional signing test; a new multisig of Tangem (&quot;+ Hardware wallet&quot;) and Passport (&quot;+ Existing wallet&quot;), its setup imported on Passport by QR; signed with Tangem and with Passport; coins received and sent">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="BitBox02, Tangem card: Gallium (a2880c5): a multisig of the two, registered on the BitBox02; the signing test on both; coins received and sent">Tested on a real device</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
 
@@ -633,6 +639,11 @@
 <div class="wrap">
   <h2>What's new</h2>
   <div class="releases"><article class="release done">
+  <header><h3>Gallium 1.0.4</h3><span class="when">2026-12-24</span></header>
+  <ul><li class="feature"><span class="tag">New</span> Several Trezor wallets at once</li>
+</ul>
+</article>
+<article class="release done">
   <header><h3>Gallium 1.0.3</h3><span class="when">2026-12-23</span></header>
   <ul><li class="feature"><span class="tag">New</span> Optional signing test</li>
 <li class="fix"><span class="tag">Fixed</span> Nested segwit coins can be signed on TAPSIGNER and Tangem: the transaction now carries the script they need.</li>
@@ -743,7 +754,7 @@ make macos      # dist/Gallium.app, signed ad hoc for this Mac
 make linux      # dist/linux-x86_64/ and dist/linux-aarch64/
 make windows    # dist/windows-x86_64/ and dist/windows-aarch64/
 make check      # formatting, clippy and the tests</code></pre>
-  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.3</code>.</p>
+  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.4</code>.</p>
 
   <div class="grid steps">
     <article>
