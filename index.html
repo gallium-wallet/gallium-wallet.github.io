@@ -220,9 +220,15 @@
 
 </article>
 <article class="feature ">
-  <h4>Several Trezor wallets at once <span class="badge new">new in 1.0.4</span>
-</h4>
+  <h4>Several Trezor wallets at once </h4>
   <p>A Trezor&#x27;s standard and passphrase wallets stay open side by side, each passphrase asked once; closing a wallet forgets its session. Old firmware is noticed, and you are asked to update it.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Trezor Safe 7 over Bluetooth <span class="badge new">new in 1.0.5</span>
+</h4>
+  <p>On macOS, without the cable: a separate small program does the Bluetooth, with no keys and no internet, and what the Trezor and the signer say to each other stays encrypted between them. A small window shows what is connected, with an ✕ that ends it at once.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
@@ -474,7 +480,7 @@
 <article class="device">
   <h4>Trezor Model One </h4>
   <p class="transport">USB</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Model One (firmware 1.12.1): Gallium (a2880c5): a wallet closed and opened again, a message signed; its passphrase asked when needed, a wrong one and an empty one refused">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Model One, USB: Gallium (the code of 1.0.5): a wallet added, and signed for">Tested on a real device</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
@@ -510,7 +516,7 @@
 <article class="device">
   <h4>Trezor Safe 7 </h4>
   <p class="transport">USB (THP)</p>
-  <div class="statuses"><a class="status none" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md#not-yet-run-on-a-real-device" title="">Not yet run on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Safe 7, Bluetooth (macOS): Gallium (e852037) signed with a Developer ID, without a Bluetooth entitlement: macOS asked for permission again, then all worked">Tested on a real device</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
@@ -546,7 +552,7 @@
 <article class="device">
   <h4>Tangem cards and rings (firmware 4.39 to before 8.59) </h4>
   <p class="transport">NFC on a USB PC/SC reader</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="BitBox02, Tangem card: Gallium (a2880c5): a multisig of the two, registered on the BitBox02; the signing test on both; coins received and sent">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Safe 7 over Bluetooth, the Mac&#x27;s camera, Tangem card: Gallium (d3d1cfe, the signer kept from having programs opened): signed with the Safe 7, a QR code scanned, the Tangem card read">Tested on a real device</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
 
@@ -628,6 +634,7 @@
 <li><strong>Test networks have no SPV</strong>: <code>spv::checkpoint</code> returns <code>None</code> off mainnet, so Testnet4/Signet confirmations are the server&#x27;s word (the status line says so).</li>
 <li><strong>Unconfirmed payments are the server&#x27;s word</strong>: shown as unconfirmed, not spent by automatic selection unless Settings allows it.</li>
 <li><strong>Protection is at rest only</strong>: an unlocked wallet&#x27;s secrets are in the signer&#x27;s memory (session-encrypted, <code>crates/signer/src/vault.rs</code>); hardware wallets are the only keys never on this computer.</li>
+<li><strong>The app and <code>gallium-bluetooth</code> carry a Bluetooth device&#x27;s packets</strong>: they can see their timing and the names of devices nearby, and can stop or break a connection. What the packets say is protected only by the driver&#x27;s own encryption with the device, so only device types that have it belong in the table (<code>crates/bluetooth/src/table.rs</code>). The app has no Bluetooth code, but nothing in its own process keeps it from using the radio (§3: it has no sandbox).</li>
 <li><strong>A TAPSIGNER or a Tangem card signs blind</strong>: neither has a screen and each signs any digest it is given with the right code, so the signer&#x27;s own review is the only check of what it signs, and its addresses cannot be compared on a device (<code>gallium_hw_cktap</code>, <code>gallium_hw_tangem</code>, <code>core::types::has_screen</code>).</li>
 <li><strong>A Tangem card is genuine on Tangem&#x27;s word</strong>: the check ends at Tangem&#x27;s manufacturer key as compiled in (<code>genuine::TANGEM_KEY</code>, copied from Tangem&#x27;s Android SDK), and it tells Tangem&#x27;s server the card&#x27;s id and public key (the app&#x27;s address too, unless over Tor). Without the check, a Tangem card is used as read.</li>
 <li><strong>A SATSCARD&#x27;s unsealed keys pass through this computer</strong>: unsealing hands the slot&#x27;s private key to the signer, which holds it for the sweep like a typed private key.</li>
@@ -639,6 +646,11 @@
 <div class="wrap">
   <h2>What's new</h2>
   <div class="releases"><article class="release done">
+  <header><h3>Gallium 1.0.5</h3><span class="when">2026-12-25</span></header>
+  <ul><li class="feature"><span class="tag">New</span> Trezor Safe 7 over Bluetooth</li>
+</ul>
+</article>
+<article class="release done">
   <header><h3>Gallium 1.0.4</h3><span class="when">2026-12-24</span></header>
   <ul><li class="feature"><span class="tag">New</span> Several Trezor wallets at once</li>
 </ul>
@@ -754,7 +766,7 @@ make macos      # dist/Gallium.app, signed ad hoc for this Mac
 make linux      # dist/linux-x86_64/ and dist/linux-aarch64/
 make windows    # dist/windows-x86_64/ and dist/windows-aarch64/
 make check      # formatting, clippy and the tests</code></pre>
-  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.4</code>.</p>
+  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.5</code>.</p>
 
   <div class="grid steps">
     <article>
