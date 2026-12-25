@@ -578,6 +578,13 @@
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
+<article class="feature ">
+  <h4>Accessibility: screen readers and full keyboard use <span class="badge new">new in 1.0.8</span>
+</h4>
+  <p>Every button, tab and list works from the keyboard and has a name a screen reader can say. The signer reads out each new page and what to press; signing takes Enter held down. Help → Keyboard shortcuts lists every key.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
 </div>
 </section>
 
@@ -754,13 +761,15 @@
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s3--windows-the-signers-sandbox-is-not-enforced-high">S3</a></td><td>Process isolation</td><td>Windows: the signer&#x27;s sandbox is not enforced</td><td><span class="sev high">high</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s4--linux-af_unix-sockets-reach-d-bus-and-other-local-services-high">S4</a></td><td>Process isolation</td><td>Linux: <code>AF_UNIX</code> sockets reach D-Bus and other local services</td><td><span class="sev high">high</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s5--linux-windows-the-signer-inherits-stray-descriptors-and-handles-medium">S5</a></td><td>Process isolation</td><td>Linux, Windows: the signer inherits stray descriptors and handles</td><td><span class="sev medium">medium</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s19--secrets-on-the-signers-screen-are-readable-through-the-accessibility-interface-medium">S19</a></td><td>Process isolation</td><td>Secrets on the signer&#x27;s screen are readable through the accessibility interface</td><td><span class="sev medium">medium</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s20--the-signers-settings-can-be-worked-through-the-accessibility-interface-medium">S20</a></td><td>Process isolation</td><td>The signer&#x27;s Settings can be worked through the accessibility interface</td><td><span class="sev medium">medium</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s9--windows-written-files-get-the-folders-default-permissions-low">S9</a></td><td>Storage</td><td>Windows: written files get the folder&#x27;s default permissions</td><td><span class="sev low">low</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s14--the-app-can-turn-the-signers-devices-off-low">S14</a></td><td>Hardware wallets</td><td>The app can turn the signer&#x27;s devices off</td><td><span class="sev low">low</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s15--a-save-from-the-app-can-crash-the-signer-low">S15</a></td><td>Requests from the app</td><td>A save from the app can crash the signer</td><td><span class="sev low">low</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s18--change-can-creep-past-what-a-restored-wallet-finds-low">S18</a></td><td>Requests from the app</td><td>Change can creep past what a restored wallet finds</td><td><span class="sev low">low</span></td></tr>
 </tbody>
 </table>
-<p class="note">9 open issues, read from <code>SECURITY.md</code> when this page was made. Each stays listed until the code fixes it.</p>
+<p class="note">11 open issues, read from <code>SECURITY.md</code> when this page was made. Each stays listed until the code fixes it.</p>
 
 
   <h3 class="sub">What the trust model accepts</h3>
@@ -781,6 +790,12 @@
 <div class="wrap">
   <h2>What's new</h2>
   <div class="releases"><article class="release done">
+  <header><h3>Gallium 1.0.8</h3><span class="when">2026-12-25</span></header>
+  <ul><li class="feature"><span class="tag">New</span> Accessibility: screen readers and full keyboard use</li>
+<li class="fix"><span class="tag">Fixed</span> On macOS the keyboard goes back to the app when the signer closes, without switching programs by hand.</li>
+</ul>
+</article>
+<article class="release done">
   <header><h3>Gallium 1.0.7</h3><span class="when">2026-12-25</span></header>
   <ul><li class="fix"><span class="tag">Fixed</span> The review before signing and the transaction window show every address in full: in groups of 4, on even lines, never cut off. Labels have their own line.</li>
 </ul>
@@ -916,7 +931,7 @@ make macos      # dist/Gallium.app, signed ad hoc for this Mac
 make linux      # dist/linux-x86_64/ and dist/linux-aarch64/
 make windows    # dist/windows-x86_64/ and dist/windows-aarch64/
 make check      # formatting, clippy and the tests</code></pre>
-  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.7</code>.</p>
+  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.8</code>.</p>
 
   <div class="grid steps">
     <article>
