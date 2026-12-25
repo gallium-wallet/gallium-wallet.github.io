@@ -307,23 +307,23 @@
 
 </article>
 <article class="feature ">
-  <h4>When a broadcast fails <span class="badge new">new in 1.0.6</span>
+  <h4>Retry failed payments <span class="badge new">new in 1.0.6</span>
 </h4>
-  <p>Try again as often as you like, on the same server or the next one, or copy the signed transaction. A payment a server never answered for stays in History with its coins kept, until it is seen or you cancel it.</p>
+  <p>If sending fails, try again or pick another server. If a server never answered, the payment may still have gone out, so Gallium keeps its coins aside and you don&#x27;t pay twice by accident.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Change a restored wallet finds <span class="badge new">new in 1.0.6</span>
+  <h4>Change you can recover <span class="badge new">new in 1.0.6</span>
 </h4>
-  <p>Change stays within 20 addresses of the last one used, where a wallet restored from the seed looks; the signer checks it for itself and warns.</p>
+  <p>When you spend, the leftover coins come back to you as change. Gallium keeps them on addresses a wallet restored from your seed words checks, and the signer warns you if they would go further.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#compartments-and-coin-control" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Addresses without rules <span class="badge new">new in 1.0.6</span>
+  <h4>Warning for unsafe addresses <span class="badge new">new in 1.0.6</span>
 </h4>
-  <p>Paying an address of a kind Bitcoin has no rules for yet brings a warning, in the review and on the signer.</p>
+  <p>Some new address types have no spending rules in Bitcoin yet, so anyone could take coins sent there. Gallium and the signer warn you before you pay one.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
@@ -682,9 +682,9 @@
   <div class="releases"><article class="release done">
   <header><h3>Gallium 1.0.6</h3><span class="when">2026-12-25</span></header>
   <ul><li class="feature"><span class="tag">New</span> Trezor hidden wallets in the wizard</li>
-<li class="feature"><span class="tag">New</span> When a broadcast fails</li>
-<li class="feature"><span class="tag">New</span> Change a restored wallet finds</li>
-<li class="feature"><span class="tag">New</span> Addresses without rules</li>
+<li class="feature"><span class="tag">New</span> Retry failed payments</li>
+<li class="feature"><span class="tag">New</span> Change you can recover</li>
+<li class="feature"><span class="tag">New</span> Warning for unsafe addresses</li>
 <li class="fix"><span class="tag">Fixed</span> A locked Trezor with its passphrase on asks for it, instead of opening the standard wallet, and an open wallet&#x27;s passphrase is not asked again when the connection is made anew.</li>
 <li class="fix"><span class="tag">Fixed</span> Payments too large for the network are refused with the reason, and a sweep of too many coins is split.</li>
 </ul>
