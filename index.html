@@ -226,9 +226,15 @@
 
 </article>
 <article class="feature ">
-  <h4>Trezor Safe 7 over Bluetooth <span class="badge new">new in 1.0.5</span>
+  <h4>Trezor hidden wallets in the wizard <span class="badge new">new in 1.0.6</span>
 </h4>
-  <p>On macOS, without the cable: a separate small program does the Bluetooth, with no keys and no internet, and what the Trezor and the signer say to each other stays encrypted between them. A small window shows what is connected, with an ✕ that ends it at once.</p>
+  <p>After reading a Trezor the wizard says whether its passphrase is on, how to turn it on, and how to open another wallet.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Trezor Safe 7 over Bluetooth </h4>
+  <p>On macOS, without the cable: a separate small program does the Bluetooth, with no keys and no internet, and what the Trezor and the signer say to each other stays encrypted between them. The wallet wizard has a button for each way, USB and Bluetooth. A small window shows what is connected, with an ✕ that ends it at once.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
@@ -297,6 +303,27 @@
 <article class="feature ">
   <h4>Fee warnings and BIP21 </h4>
   <p>Warnings above a fee rate and a fee percentage; bitcoin: links fill in the Send form.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>When a broadcast fails <span class="badge new">new in 1.0.6</span>
+</h4>
+  <p>Try again as often as you like, on the same server or the next one, or copy the signed transaction. A payment a server never answered for stays in History with its coins kept, until it is seen or you cancel it.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Change a restored wallet finds <span class="badge new">new in 1.0.6</span>
+</h4>
+  <p>Change stays within 20 addresses of the last one used, where a wallet restored from the seed looks; the signer checks it for itself and warns.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#compartments-and-coin-control" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Addresses without rules <span class="badge new">new in 1.0.6</span>
+</h4>
+  <p>Paying an address of a kind Bitcoin has no rules for yet brings a warning, in the review and on the signer.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
@@ -516,7 +543,7 @@
 <article class="device">
   <h4>Trezor Safe 7 </h4>
   <p class="transport">USB (THP)</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Safe 7, Bluetooth (macOS): Gallium (e852037) signed with a Developer ID, without a Bluetooth entitlement: macOS asked for permission again, then all worked">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Safe 7, Bluetooth (macOS): Gallium (6ddf38a), its passphrase turned on: five more accounts read without the passphrase asked again; signed with this wallet (a payment or the signing test: not said)">Tested on a real device</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
@@ -552,7 +579,7 @@
 <article class="device">
   <h4>Tangem cards and rings (firmware 4.39 to before 8.59) </h4>
   <p class="transport">NFC on a USB PC/SC reader</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Safe 7 over Bluetooth, the Mac&#x27;s camera, Tangem card: Gallium (d3d1cfe, the signer kept from having programs opened): signed with the Safe 7, a QR code scanned, the Tangem card read">Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Tangem card: Gallium (9b22894 or shortly before): tested; the signer showed no warning of change that goes far (whether coins were sent: not said)">Tested on a real device</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
 
@@ -566,6 +593,12 @@
   <h2>Security</h2>
   <p class="intro">How Gallium protects you, and, read straight from the repository, where it does not yet. The design is in <a href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a>.</p>
   <div class="grid protections"><article class="protection">
+  <h4>Audited against Bitcoin&#x27;s rules</h4>
+  <p>Keys, transactions and signatures are handled by the widely used rust-bitcoin library with libsecp256k1, Bitcoin Core&#x27;s signature library. Gallium&#x27;s own code on top of it went through a deep analysis by an AI model (Claude) against Bitcoin&#x27;s consensus rules, relay policy and BIPs: 22 findings, 19 of them fixed in 1.0.6, two narrowed and one dropped. What is left is public.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/BITCOIN.md#gallium--bitcoin-rules" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="protection">
   <h4>Signer sandbox</h4>
   <p>On macOS (Seatbelt) and Linux (seccomp) the signer cannot open internet sockets or start programs; no debugging and no core dumps. Windows does not enforce it yet (see the open issues below).</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
@@ -623,9 +656,10 @@
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s9--windows-written-files-get-the-folders-default-permissions-low">S9</a></td><td>Storage</td><td>Windows: written files get the folder&#x27;s default permissions</td><td><span class="sev low">low</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s14--the-app-can-turn-the-signers-devices-off-low">S14</a></td><td>Hardware wallets</td><td>The app can turn the signer&#x27;s devices off</td><td><span class="sev low">low</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s15--a-save-from-the-app-can-crash-the-signer-low">S15</a></td><td>Requests from the app</td><td>A save from the app can crash the signer</td><td><span class="sev low">low</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s18--change-can-creep-past-what-a-restored-wallet-finds-low">S18</a></td><td>Requests from the app</td><td>Change can creep past what a restored wallet finds</td><td><span class="sev low">low</span></td></tr>
 </tbody>
 </table>
-<p class="note">8 open issues, read from <code>SECURITY.md</code> when this page was made. Each stays listed until the code fixes it.</p>
+<p class="note">9 open issues, read from <code>SECURITY.md</code> when this page was made. Each stays listed until the code fixes it.</p>
 
 
   <h3 class="sub">What the trust model accepts</h3>
@@ -646,6 +680,16 @@
 <div class="wrap">
   <h2>What's new</h2>
   <div class="releases"><article class="release done">
+  <header><h3>Gallium 1.0.6</h3><span class="when">2026-12-25</span></header>
+  <ul><li class="feature"><span class="tag">New</span> Trezor hidden wallets in the wizard</li>
+<li class="feature"><span class="tag">New</span> When a broadcast fails</li>
+<li class="feature"><span class="tag">New</span> Change a restored wallet finds</li>
+<li class="feature"><span class="tag">New</span> Addresses without rules</li>
+<li class="fix"><span class="tag">Fixed</span> A locked Trezor with its passphrase on asks for it, instead of opening the standard wallet, and an open wallet&#x27;s passphrase is not asked again when the connection is made anew.</li>
+<li class="fix"><span class="tag">Fixed</span> Payments too large for the network are refused with the reason, and a sweep of too many coins is split.</li>
+</ul>
+</article>
+<article class="release done">
   <header><h3>Gallium 1.0.5</h3><span class="when">2026-12-25</span></header>
   <ul><li class="feature"><span class="tag">New</span> Trezor Safe 7 over Bluetooth</li>
 </ul>
@@ -766,7 +810,7 @@ make macos      # dist/Gallium.app, signed ad hoc for this Mac
 make linux      # dist/linux-x86_64/ and dist/linux-aarch64/
 make windows    # dist/windows-x86_64/ and dist/windows-aarch64/
 make check      # formatting, clippy and the tests</code></pre>
-  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.5</code>.</p>
+  <p>To build exactly a release, check out its tag first, for example <code>git checkout v1.0.6</code>.</p>
 
   <div class="grid steps">
     <article>
