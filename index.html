@@ -19,6 +19,7 @@
     <div class="links">
       <a href="#why">Why</a>
       <a href="#separation">How it works</a>
+      <a href="demo.html">Demo</a>
       <a href="#screenshots">Screenshots</a>
       <a href="#features">Features</a>
       <a href="#hardware">Hardware</a>
@@ -36,8 +37,8 @@
     <h1>Keys in an offline signer. No server trusted. Coins kept apart.</h1>
     <p class="tagline">A Bitcoin wallet whose keys live in a separate signer that never touches the network.</p>
     <p class="lead">Gallium is a lightweight desktop Bitcoin wallet for macOS, Linux and Windows. A network-facing app shows your history and builds transactions; a separate signer, drawn like a hardware device, holds the keys, checks every transaction itself and signs only when you hold ✓. Coins are kept in compartments that never mix by accident, and the Electrum server is never trusted.</p>
-    <div class="actions"><a class="button primary" href="#build">Build it from source</a>
-<a class="button ghost" href="#features">See what it does</a>
+    <div class="actions"><a class="button primary" href="demo.html">Try it in your browser</a>
+<a class="button ghost" href="#build">Build it from source</a>
 </div>
     <p class="meta">Free software, GPL-3.0-only · <a href="#build">reproducible builds</a> · macOS, Linux, Windows · <a href="https://github.com/gallium-wallet/gallium">Source code on GitHub</a></p>
   </div>
@@ -66,7 +67,7 @@
 </article>
 <article class="why">
   <h3>Coins that never mix by accident</h3>
-  <p>Every address and coin belongs to a <strong>compartment</strong> (Savings, Exchange, P2P…). Both the transaction builder and the signer refuse to combine coins from two compartments unless you allow it for that one transaction.</p>
+  <p>Every address and coin belongs to a <strong>compartment</strong> (Savings, Exchange, P2P…). Coins from two of them are not spent together: the app asks you to confirm it first, and the signer refuses it even then, unless you switch that rule off in the signer&#x27;s own settings.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#compartments-and-coin-control" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
@@ -112,151 +113,104 @@
 
 <section id="separation" class="band dark">
 <div class="wrap">
-  <h2>Three programs, kept apart</h2>
-  <p class="intro">A typical wallet is one program that goes online, keeps your keys and signs. Gallium splits that work between separate programs, each running on its own with only what its job needs. They talk to each other in messages of a fixed format, and anything malformed is refused. <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#1-processes" title="Where this comes from in the docs">docs ↗</a>
+  <h2>How it works: three programs, kept apart</h2>
+  <p class="intro">A typical wallet is one program that goes online, keeps your keys and signs. Gallium splits that up: the part that is online never gets your keys, and the part with your keys never goes online. <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#1-processes" title="Where this comes from in the docs">docs ↗</a>
 </p>
+  <h3 class="flow-title">Sending a payment</h3>
+<p class="intro">With the keys on this computer. <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
+</p>
+<div class="flow"><div class="panel app">
+  <div class="picture"><span class="crop"><img src="img/send.png" alt="Screenshot of Gallium" loading="lazy"></span></div>
+  <h4>Gallium</h4>
+  <p class="tag">online, no keys</p>
+  <p>You fill in the payment.</p>
+</div>
+<div class="arrow one">
+  <span>the payment, not signed yet</span>
+  <svg viewBox="0 0 120 24" aria-hidden="true"><path class="line" d="M4 12H112"/><path class="head" d="M102 3l14 9-14 9z"/><path class="tail" d="M18 3L4 12l14 9z"/></svg>
+</div>
+<div class="panel signer">
+  <div class="picture"><span class="crop"><img src="img/signer-hold.png" alt="Screenshot of Gallium Signer" loading="lazy"></span></div>
+  <h4>Gallium Signer</h4>
+  <p class="tag">has the keys, offline</p>
+  <p>It works out by itself where the coins go and shows you. You hold ✓ to sign.</p>
+</div>
+<div class="arrow one">
+  <span>the signed payment, never a key</span>
+  <svg viewBox="0 0 120 24" aria-hidden="true"><path class="line" d="M4 12H112"/><path class="head" d="M102 3l14 9-14 9z"/><path class="tail" d="M18 3L4 12l14 9z"/></svg>
+</div>
+<div class="panel app">
+  <div class="picture"><span class="crop"><img src="img/history.png" alt="Screenshot of Gallium" loading="lazy"></span></div>
+  <h4>Gallium</h4>
+  <p class="tag">online, no keys</p>
+  <p>It sends the signed payment to the Bitcoin network.</p>
+</div>
+</div>
+<h3 class="flow-title">With a Trezor over Bluetooth</h3>
+<p class="intro">The signer has no Bluetooth either. A third, small program does that, and what the signer and the Trezor say to each other is encrypted all the way: the two programs in between pass it on without being able to read it. <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#1-processes" title="Where this comes from in the docs">docs ↗</a>
+</p>
+<div class="flow"><div class="panel signer">
+  <div class="picture"><span class="crop"><img src="img/signer-bluetooth-4.png" alt="Screenshot of Gallium Signer" loading="lazy"></span></div>
+  <h4>Gallium Signer</h4>
+  <p class="tag">checks the payment first</p>
+  <p>You check the payment here, then it goes to the Trezor.</p>
+</div>
+<div class="arrow both">
+  <span>encrypted</span>
+  <svg viewBox="0 0 120 24" aria-hidden="true"><path class="line" d="M4 12H112"/><path class="head" d="M102 3l14 9-14 9z"/><path class="tail" d="M18 3L4 12l14 9z"/></svg>
+</div>
+<div class="panel app">
+  <div class="picture"><span class="crop"><img src="img/history.png" alt="Screenshot of Gallium" loading="lazy"></span></div>
+  <h4>Gallium</h4>
+  <p class="tag">passes it on</p>
+  <p>Of all this, it sees only encrypted data.</p>
+</div>
+<div class="arrow both">
+  <span>encrypted</span>
+  <svg viewBox="0 0 120 24" aria-hidden="true"><path class="line" d="M4 12H112"/><path class="head" d="M102 3l14 9-14 9z"/><path class="tail" d="M18 3L4 12l14 9z"/></svg>
+</div>
+<div class="panel bluetooth">
+  <div class="picture"><span class="crop"><img src="img/bluetooth-connected-0.png" alt="Screenshot of Gallium Bluetooth" loading="lazy"></span></div>
+  <h4>Gallium Bluetooth</h4>
+  <p class="tag">passes it on</p>
+  <p>The only one that uses Bluetooth. No keys, no internet.</p>
+</div>
+<div class="arrow both">
+  <span>encrypted</span>
+  <svg viewBox="0 0 120 24" aria-hidden="true"><path class="line" d="M4 12H112"/><path class="head" d="M102 3l14 9-14 9z"/><path class="tail" d="M18 3L4 12l14 9z"/></svg>
+</div>
+<div class="panel device">
+  <div class="picture"><div class="hardware" aria-hidden="true"><span>Pay?</span><b>✓</b></div></div>
+  <h4>Trezor Safe 7</h4>
+  <p class="tag">has the keys</p>
+  <p>You check the payment again on its screen, and confirm there.</p>
+</div>
+</div>
+
+  <p class="try"><a class="button primary" href="demo.html">Try it yourself: the demo</a></p>
+  <h3 class="flow-title">What each program has, and what it does not</h3>
   <div class="grid programs"><article class="program app">
-  <h3>Gallium</h3>
-  <p class="role">The app you look at</p>
-  <dl>
-    <dt>What it does</dt><dd>Shows your history and balances, prepares payments, talks to Bitcoin servers.</dd>
-    <dt>What it has</dt><dd>The internet, and your addresses and history. It is never sent a key or a password.</dd>
-    <dt>If it is taken over</dt><dd>The signer still checks every payment itself and signs only after you approve. But the app runs under your user account and could read the wallet files: those with a password stay encrypted, while the keys in a wallet without one are exposed.</dd>
-  </dl>
+  <h4>Gallium</h4>
+  <ul><li class="has"><b aria-hidden="true">✓</b> Internet</li><li class="has"><b aria-hidden="true">✓</b> Your addresses and history</li><li class="not"><b aria-hidden="true">✕</b> Your keys</li><li class="not"><b aria-hidden="true">✕</b> Your passwords</li></ul>
+  <p><strong>If it is hacked:</strong> The signer still shows where the coins really go, and signs only after you approve. But the app could read the wallet files on your disk: with a password they stay encrypted, without one the keys in them are exposed.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s1--the-main-app-is-not-kept-out-of-the-signers-files-encrypted-ones-stay-sealed-high" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="program signer">
-  <h3>Gallium Signer</h3>
-  <p class="role">The one with the keys</p>
-  <dl>
-    <dt>What it does</dt><dd>Asks for your password, checks every payment, signs, and talks to hardware wallets.</dd>
-    <dt>What it has</dt><dd>Your keys and wallet files, and no internet: it has no networking code, and macOS and Linux block it from opening internet connections or starting programs. Windows does not enforce this yet.</dd>
-    <dt>If it is taken over</dt><dd>The keys of unlocked wallets are in its memory, but it has no internet connection of its own to send them out. The gaps still open in its sandbox are listed under Security.</dd>
-  </dl>
+  <h4>Gallium Signer</h4>
+  <ul><li class="has"><b aria-hidden="true">✓</b> Your keys and passwords</li><li class="has"><b aria-hidden="true">✓</b> Hardware wallets</li><li class="not"><b aria-hidden="true">✕</b> Internet</li><li class="not"><b aria-hidden="true">✕</b> Starting other programs</li></ul>
+  <p><strong>If it is hacked:</strong> The keys of unlocked wallets are in its memory, but it has no internet connection of its own to send them out. macOS and Linux enforce that, Windows not yet; the gaps still open are listed under Security.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="program bluetooth">
-  <h3>Gallium Bluetooth</h3>
-  <p class="role">The messenger</p>
-  <dl>
-    <dt>What it does</dt><dd>Carries packets to and from a Trezor Safe 7. It runs only while Bluetooth is in use, and only on macOS.</dd>
-    <dt>What it has</dt><dd>The Bluetooth radio. No keys, no internet, no access to your files, and it connects to no other type of device.</dd>
-    <dt>If it is taken over</dt><dd>It sees encrypted packets, when they pass, and the names of devices nearby. It can break the connection, but not read or change what the Trezor and the signer tell each other.</dd>
-  </dl>
+  <h4>Gallium Bluetooth</h4>
+  <ul><li class="has"><b aria-hidden="true">✓</b> Bluetooth, on macOS only</li><li class="has"><b aria-hidden="true">✓</b> Runs only while it is needed</li><li class="not"><b aria-hidden="true">✕</b> Keys or internet</li><li class="not"><b aria-hidden="true">✕</b> Your files</li></ul>
+  <p><strong>If it is hacked:</strong> It could break the connection and see the names of devices nearby, but not read or change what the Trezor and the signer tell each other.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#what-the-trust-model-accepts" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 </div>
-  <div class="flow" style="--lanes: 4">
-  <h3>Sending a payment</h3>
-  <p class="intro">With the keys kept in Gallium Signer. <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
-</p>
-  <div class="lanes" aria-hidden="true"><span class="lane outside">Bitcoin server</span>
-<span class="lane app">Gallium</span>
-<span class="lane signer">Gallium Signer</span>
-<span class="lane you">You</span>
-</div>
-  <ol><li class="right"><div class="step direct" style="grid-column: 1 / 3; --span: 2">
-  <span class="who">Bitcoin server → Gallium</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">1</b> Your history, which the app checks instead of trusting</span>
-</div></li>
-<li class="stay"><div class="step direct" style="grid-column: 2 / 3; --span: 1">
-  <span class="who">Gallium</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">2</b> Prepares the payment, without any key</span>
-</div></li>
-<li class="right"><div class="step direct" style="grid-column: 2 / 4; --span: 2">
-  <span class="who">Gallium → Gallium Signer</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">3</b> The unsigned payment</span>
-</div></li>
-<li class="stay"><div class="step direct" style="grid-column: 3 / 4; --span: 1">
-  <span class="who">Gallium Signer</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">4</b> Works out for itself what is paid, what comes back to you and the fee, and applies your limits</span>
-</div></li>
-<li class="right"><div class="step direct" style="grid-column: 3 / 5; --span: 2">
-  <span class="who">Gallium Signer → You</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">5</b> Shows the payment in its own window</span>
-</div></li>
-<li class="left"><div class="step direct" style="grid-column: 3 / 5; --span: 2">
-  <span class="who">You → Gallium Signer</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">6</b> You hold ✓ to sign</span>
-</div></li>
-<li class="left"><div class="step direct" style="grid-column: 2 / 4; --span: 2">
-  <span class="who">Gallium Signer → Gallium</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">7</b> The signed payment. The keys stay behind</span>
-</div></li>
-<li class="left"><div class="step direct" style="grid-column: 1 / 3; --span: 2">
-  <span class="who">Gallium → Bitcoin server</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">8</b> Sent to the Bitcoin network</span>
-</div></li>
-</ol>
-</div>
-<div class="flow" style="--lanes: 4">
-  <h3>Signing on a Trezor over Bluetooth</h3>
-  <p class="intro">With the keys on a Trezor Safe 7. The signer may not start programs or use Bluetooth itself, so its packets travel through the other two, which cannot read them. <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#1-processes" title="Where this comes from in the docs">docs ↗</a>
-</p>
-  <div class="lanes" aria-hidden="true"><span class="lane signer">Gallium Signer</span>
-<span class="lane app">Gallium</span>
-<span class="lane bluetooth">Gallium Bluetooth</span>
-<span class="lane outside">Trezor Safe 7</span>
-</div>
-  <ol><li class="left"><div class="step direct" style="grid-column: 1 / 3; --span: 2">
-  <span class="who">Gallium → Gallium Signer</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">1</b> The unsigned payment</span>
-</div></li>
-<li class="stay"><div class="step direct" style="grid-column: 1 / 2; --span: 1">
-  <span class="who">Gallium Signer</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">2</b> Checks the payment and shows it to you first</span>
-</div></li>
-<li class="right"><div class="step direct" style="grid-column: 1 / 3; --span: 2">
-  <span class="who">Gallium Signer → Gallium</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">3</b> Asks for Bluetooth</span>
-</div></li>
-<li class="right"><div class="step direct" style="grid-column: 2 / 4; --span: 2">
-  <span class="who">Gallium → Gallium Bluetooth</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">4</b> Starts the Bluetooth program</span>
-</div></li>
-<li class="right"><div class="step pass-through" style="grid-column: 1 / 5; --span: 4">
-  <span class="who">Gallium Signer → Trezor Safe 7</span>
-  <span class="arrow" aria-hidden="true"><i class="pass"></i><i class="pass"></i></span>
-  <span class="what"><b aria-hidden="true">5</b> The payment, encrypted for the Trezor and passed on unread</span>
-</div></li>
-<li class="stay"><div class="step direct" style="grid-column: 4 / 5; --span: 1">
-  <span class="who">Trezor Safe 7</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">6</b> Shows the payment on its own screen. You confirm there</span>
-</div></li>
-<li class="left"><div class="step pass-through" style="grid-column: 1 / 5; --span: 4">
-  <span class="who">Trezor Safe 7 → Gallium Signer</span>
-  <span class="arrow" aria-hidden="true"><i class="pass"></i><i class="pass"></i></span>
-  <span class="what"><b aria-hidden="true">7</b> The signature, encrypted for the signer</span>
-</div></li>
-<li class="stay"><div class="step direct" style="grid-column: 1 / 2; --span: 1">
-  <span class="who">Gallium Signer</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">8</b> Checks that it signs exactly the payment you reviewed</span>
-</div></li>
-<li class="right"><div class="step direct" style="grid-column: 1 / 3; --span: 2">
-  <span class="who">Gallium Signer → Gallium</span>
-  <span class="arrow" aria-hidden="true"></span>
-  <span class="what"><b aria-hidden="true">9</b> The signed payment, ready to send</span>
-</div></li>
-</ol>
-</div>
-
 </div>
 </section>
 
