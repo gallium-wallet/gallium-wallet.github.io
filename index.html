@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallium — Bitcoin wallet with a separate offline signer</title>
+<meta name="description" content="A Bitcoin wallet whose keys live in a separate signer that never touches the network.">
+<meta property="og:title" content="Gallium">
+<meta property="og:description" content="A Bitcoin wallet whose keys live in a separate signer that never touches the network.">
+<meta property="og:image" content="https://gallium-wallet.github.io/img/history.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <nav>
+    <a class="brand" href="#"><img src="icon.svg" alt="" width="28" height="28"> Gallium</a>
+    <div class="links">
+      <a href="#hardware">Hardware</a>
+      <a href="#why">Why</a>
+      <a href="#separation">How it works</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#new">What's new</a>
+      <a class="button small demo" href="demo.html">Demo</a>
+      <a class="button small" href="#install">Get it</a>
+      <a class="github" href="https://github.com/gallium-wallet/gallium" title="Source code on GitHub" aria-label="Source code on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+  <div class="hero-text">
+    <h1>Keys in an offline signer. No server trusted. Coins kept apart.</h1>
+    <p class="tagline">A Bitcoin wallet whose keys live in a separate signer that never touches the network.</p>
+    <p class="lead">Gallium is a lightweight desktop Bitcoin wallet for macOS, Linux and Windows. A network-facing app shows your history and builds transactions; a separate signer, drawn like a hardware device, holds the keys, checks every transaction itself and signs only when you hold ✓. Coins are kept in compartments that never mix by accident, and the Electrum server is never trusted.</p>
+    <div class="actions"><a class="button primary" href="demo.html">Try it in your browser</a>
+<a class="button ghost" href="#build">Build it from source</a>
+</div>
+    <p class="meta">Free software, GPL-3.0-only · <a href="#verify">reproducible builds</a> · macOS, Linux, Windows · <a href="https://github.com/gallium-wallet/gallium">Source code on GitHub</a></p>
+  </div>
+  <div class="hero-shots">
+    <img class="hero-app" src="img/history.png" alt="Gallium's History tab: balance chart and 3 000 transactions in compartments">
+    <div class="hero-signer"><img class="device-clip" src="img/signer-hold.png" alt="Gallium Signer asking to hold ✓ to sign"></div>
+  </div>
+</div>
+</section>
+
+<section id="hardware" class="band alt">
+<div class="wrap">
+  <div class="supported">
+    <h2>Works with your hardware wallet</h2>
+    <p class="intro">On <b>macOS</b>, <b>Linux</b> and <b>Windows</b>. The signer talks to the device, never the app that is online. Each of these ran on a real device: <a href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md">see the log</a>.</p>
+    <div class="grid devices"><article class="device">
+  <div class="via"><span class="qr">QR</span>
+</div>
+  <h4>Foundation Passport </h4>
+  <p class="what">Never plugged in: it and the computer read each other&#x27;s QR codes with their cameras.</p>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Foundation Passport: Gallium on Windows and on Linux (which builds: not said): a transaction signed, codes read both ways; not broadcast">✓ Tested on a real device</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#foundation-passport-pipe-7" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="device">
+  <div class="via"><span class="usb">USB</span>
+</div>
+  <h4>BitBox02 </h4>
+  <p class="what">Plug it in and compare the pairing code. Confirm on its screen.</p>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor (model not said) and BitBox02: Gallium for Windows (c925c3f), on a Windows PC: a multisig of the two (what exactly was done: not said)">✓ Tested on a real device</a>
+<a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: BitBox02">Emulator suite</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#bitbox02-pipe-8" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="device">
+  <div class="via"><span class="usb">USB</span>
+</div>
+  <h4>Trezor Model One </h4>
+  <p class="what">Plug it in and confirm on its screen.</p>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Model One, USB: Gallium for Windows (c925c3f), on a Windows PC: the right addresses; the wallet&#x27;s signing test and a signed message. No coins said to be received or sent">✓ Tested on a real device</a>
+<a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="device">
+  <div class="via"><span class="usb">USB</span>
+</div>
+  <h4>Trezor Model T </h4>
+  <p class="what">Plug it in and confirm on its screen.</p>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Model T, USB: Gallium for Windows (c925c3f), on a Windows PC: the right addresses; the wallet&#x27;s signing test and a signed message. No coins said to be received or sent">✓ Tested on a real device</a>
+<a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="device">
+  <div class="via"><span class="usb">USB</span>
+</div>
+  <h4>Trezor Safe 3 </h4>
+  <p class="what">Plug it in and confirm on its screen.</p>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Safe 3, USB: Gallium for Windows (c925c3f), on a Windows PC: the right addresses; the wallet&#x27;s signing test and a signed message. No coins said to be received or sent">✓ Tested on a real device</a>
+<a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="device">
+  <div class="via"><span class="usb">USB</span>
+</div>
+  <h4>Trezor Safe 5 </h4>
+  <p class="what">Plug it in and confirm on its screen.</p>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Safe 5, USB: Gallium for Windows (c925c3f), on a Windows PC: the right addresses; the wallet&#x27;s signing test and a signed message. No coins said to be received or sent">✓ Tested on a real device</a>
+<a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="device">
+  <div class="via"><span class="bluetooth">Bluetooth</span>
+</div>
+  <h4>Trezor Safe 7 </h4>
+  <p class="what">No cable needed: pair it over Bluetooth and confirm on its screen.</p>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Safe 7, Bluetooth (macOS): Gallium after 1.1.0 (the app built last, 668655c), on the author&#x27;s Mac: removed and added again &quot;in all combinations&quot;; the app said that the Trezor is in pairing mode when it was; &quot;all worked perfectly&quot;. No coins said to be received or sent">✓ Tested on a real device</a>
+<a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="device">
+  <div class="via"><span class="nfc">NFC</span>
+</div>
+  <h4>Tangem cards and rings </h4>
+  <p class="what">Hold the card or ring on a USB card reader. It has no screen: check on the signer.</p>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Tangem card: Gallium 0fd69fe, on the author&#x27;s Mac: a new wallet, with the known right addresses; transactions signed, not broadcast; messages; the signing test of a multisig made before; a wrong access code and a card taken off too soon told properly">✓ Tested on a real device</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+    <div class="untested">
+  <h3>Untested, coming soon</h3>
+  <p>Built into Gallium and run against emulators, but not yet on a real device.</p>
+  <div class="grid devices"><article class="device">
+  <div class="via"><span class="usb">USB</span>
+</div>
+  <h4>Ledger Nano S Plus, X, Stax, Flex </h4>
+  <p class="what">With its Bitcoin app, version 2 or later.</p>
+  <div class="statuses"><a class="status none" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md#not-yet-run-on-a-real-device" title="">Untested · coming soon</a>
+<a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Ledger">Emulator suite</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#ledger" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="device">
+  <div class="via"><span class="nfc">NFC</span>
+</div>
+  <h4>TAPSIGNER, SATSCHIP </h4>
+  <p class="what">Cards you hold on a card reader.</p>
+  <div class="statuses"><a class="status none" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md#not-yet-run-on-a-real-device" title="">Untested · coming soon</a>
+<a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: TAPSIGNER, SATSCARD">Emulator suite</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tapsigner-and-satscard" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="device">
+  <div class="via"><span class="nfc">NFC</span>
+</div>
+  <h4>SATSCARD (sweep) </h4>
+  <p class="what">Move its coins to your wallet with a card reader.</p>
+  <div class="statuses"><a class="status none" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md#not-yet-run-on-a-real-device" title="">Untested · coming soon</a>
+<a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: TAPSIGNER, SATSCARD">Emulator suite</a>
+</div>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tapsigner-and-satscard" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</div>
+
+  </div>
+</div>
+</section>
+
+<section id="why" class="band">
+<div class="wrap">
+  <h2>Why Gallium</h2>
+  <p class="intro">What the code is built around.</p>
+  <div class="grid why-grid"><article class="why">
+  <h3>Keys in a signer with no network</h3>
+  <p>The app and the signer are separate programs. The app talks to servers and holds public data only; keys, passwords, wallet files and hardware wallets are handled by <strong>Gallium Signer</strong>, which has no networking code and, on macOS and Linux, an OS sandbox that denies it internet sockets and other programs.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#0-the-design" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="why">
+  <h3>The signer believes nothing it is told</h3>
+  <p>Every transaction is reviewed on the signer from the PSBT alone: ownership and change proven by derivation, amounts from full parent transactions, your spending policy applied. It signs only when you hold ✓, and shows only addresses it derived itself.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#0-the-design" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="why">
+  <h3>Coins that never mix by accident</h3>
+  <p>Every address and coin belongs to a <strong>compartment</strong> (Savings, Exchange, P2P…). Coins from two of them are not spent together: the app asks you to confirm it first, and the signer refuses it even then, unless you switch that rule off in the signer&#x27;s own settings.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#compartments-and-coin-control" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="why">
+  <h3>The server is never trusted</h3>
+  <p>Transactions are identified by txids computed locally, amounts come from parents that hash to their txids, and on mainnet a confirmation needs a merkle proof against a header chain checked from a shipped checkpoint. Several servers can be compared, so one cannot hide a transaction.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#server-trust-model" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="why">
+  <h3>See where every coin goes</h3>
+  <p>Every transaction and every review is drawn as a flow: inputs with their compartments on the left, payment, change and fee on the right, with whole addresses, QR codes and the fee in sats, sat/vB and percent.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="why">
+  <h3>One signer for many devices</h3>
+  <p>Passport by QR, BitBox02, Trezor and Ledger over USB, TAPSIGNER and Tangem cards over NFC, in single-key wallets and multisig vaults. The signer&#x27;s review comes first, and every signature a device returns is checked against exactly the reviewed transaction.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#hardware-wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="why">
+  <h3>Fast with large wallets</h3>
+  <p>Per-transaction summaries are computed in memory when a wallet loads, tables lay out only the rows you see, and sync runs on worker threads: the screenshots show a wallet of 3 000 transactions.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#0-the-design" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="why">
+  <h3>Builds you can check</h3>
+  <p>Computers with the same kind of processor build one commit to the same bytes, so a build can be checked against the source: <code>make verify-release</code> builds a release and compares it with its known checksums, and <code>make verify</code> compares two builds.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="why">
+  <h3>Open about its weak spots</h3>
+  <p>Free software under the GPL-3.0. The project keeps a public list of its own security issues and of what its trust model accepts; both are on this page, read straight from the repository.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#limits-of-the-design" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</div>
+</section>
+
+<section id="separation" class="band dark">
+<div class="wrap">
+  <h2>How it works: three programs, kept apart</h2>
+  <p class="intro">A typical wallet is one program that goes online, keeps your keys and signs. Gallium splits that up: the part that is online never gets your keys, and the part with your keys never goes online. <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#1-processes" title="Where this comes from in the docs">docs ↗</a>
+</p>
+  <h3 class="flow-title">Sending a payment</h3>
+<p class="intro">With the keys on this computer. <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
+</p>
+<div class="flow"><div class="panel app">
+  <div class="picture"><span class="crop"><img src="img/send.png" alt="Screenshot of Gallium" loading="lazy"></span></div>
+  <h4>Gallium</h4>
+  <p class="tag">online, no keys</p>
+  <p>You fill in the payment.</p>
+</div>
+<div class="arrow one">
+  <span>the payment, not signed yet</span>
+  <svg viewBox="0 0 120 24" aria-hidden="true"><path class="line" d="M4 12H112"/><path class="head" d="M102 3l14 9-14 9z"/><path class="tail" d="M18 3L4 12l14 9z"/></svg>
+</div>
+<div class="panel signer">
+  <div class="picture"><span class="crop"><img src="img/signer-hold.png" alt="Screenshot of Gallium Signer" loading="lazy"></span></div>
+  <h4>Gallium Signer</h4>
+  <p class="tag">has the keys, offline</p>
+  <p>It works out by itself where the coins go and shows you. You hold ✓ to sign.</p>
+</div>
+<div class="arrow one">
+  <span>the signed payment, never a key</span>
+  <svg viewBox="0 0 120 24" aria-hidden="true"><path class="line" d="M4 12H112"/><path class="head" d="M102 3l14 9-14 9z"/><path class="tail" d="M18 3L4 12l14 9z"/></svg>
+</div>
+<div class="panel app">
+  <div class="picture"><span class="crop"><img src="img/history.png" alt="Screenshot of Gallium" loading="lazy"></span></div>
+  <h4>Gallium</h4>
+  <p class="tag">online, no keys</p>
+  <p>It sends the signed payment to the Bitcoin network.</p>
+</div>
+</div>
+<h3 class="flow-title">With a Trezor over Bluetooth</h3>
+<p class="intro">The signer has no Bluetooth either. A third, small program does that, and what the signer and the Trezor say to each other is encrypted all the way: the two programs in between pass it on without being able to read it. <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#1-processes" title="Where this comes from in the docs">docs ↗</a>
+</p>
+<div class="flow"><div class="panel signer">
+  <div class="picture"><span class="crop"><img src="img/signer-bluetooth-5.png" alt="Screenshot of Gallium Signer" loading="lazy"></span></div>
+  <h4>Gallium Signer</h4>
+  <p class="tag">checks the payment first</p>
+  <p>You check the payment here, then it goes to the Trezor.</p>
+</div>
+<div class="arrow both">
+  <span>encrypted</span>
+  <svg viewBox="0 0 120 24" aria-hidden="true"><path class="line" d="M4 12H112"/><path class="head" d="M102 3l14 9-14 9z"/><path class="tail" d="M18 3L4 12l14 9z"/></svg>
+</div>
+<div class="panel app">
+  <div class="picture"><span class="crop"><img src="img/history.png" alt="Screenshot of Gallium" loading="lazy"></span></div>
+  <h4>Gallium</h4>
+  <p class="tag">passes it on</p>
+  <p>Of all this, it sees only encrypted data.</p>
+</div>
+<div class="arrow both">
+  <span>encrypted</span>
+  <svg viewBox="0 0 120 24" aria-hidden="true"><path class="line" d="M4 12H112"/><path class="head" d="M102 3l14 9-14 9z"/><path class="tail" d="M18 3L4 12l14 9z"/></svg>
+</div>
+<div class="panel bluetooth">
+  <div class="picture"><span class="crop"><img src="img/bluetooth-connected-0.png" alt="Screenshot of Gallium Bluetooth" loading="lazy"></span></div>
+  <h4>Gallium Bluetooth</h4>
+  <p class="tag">passes it on</p>
+  <p>The only one that uses Bluetooth. No keys, no internet.</p>
+</div>
+<div class="arrow both">
+  <span>encrypted</span>
+  <svg viewBox="0 0 120 24" aria-hidden="true"><path class="line" d="M4 12H112"/><path class="head" d="M102 3l14 9-14 9z"/><path class="tail" d="M18 3L4 12l14 9z"/></svg>
+</div>
+<div class="panel device">
+  <div class="picture"><div class="mini-device" aria-hidden="true"><span>Pay?</span><b>✓</b></div></div>
+  <h4>Trezor Safe 7</h4>
+  <p class="tag">has the keys</p>
+  <p>You check the payment again on its screen, and confirm there.</p>
+</div>
+</div>
+
+  <p class="try"><a class="button primary" href="demo.html">Try it yourself: the demo</a></p>
+  <h3 class="flow-title">What each program has, and what it does not</h3>
+  <div class="grid programs"><article class="program app">
+  <h4>Gallium</h4>
+  <ul><li class="has"><b aria-hidden="true">✓</b> Internet</li><li class="has"><b aria-hidden="true">✓</b> Your addresses and history</li><li class="not"><b aria-hidden="true">✕</b> Your keys</li><li class="not"><b aria-hidden="true">✕</b> Your passwords</li></ul>
+  <p><strong>If it is hacked:</strong> The signer still shows where the coins really go, and signs only after you approve. But the app could read the wallet files on your disk: with a password they stay encrypted, without one the keys in them are exposed.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s1--the-main-app-can-open-the-signers-files-encrypted-ones-stay-sealed-high" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="program signer">
+  <h4>Gallium Signer</h4>
+  <ul><li class="has"><b aria-hidden="true">✓</b> Your keys and passwords</li><li class="has"><b aria-hidden="true">✓</b> Hardware wallets</li><li class="not"><b aria-hidden="true">✕</b> Internet</li><li class="not"><b aria-hidden="true">✕</b> Starting other programs</li></ul>
+  <p><strong>If it is hacked:</strong> The keys of unlocked wallets are in its memory, but it has no internet connection of its own to send them out. macOS and Linux enforce that, Windows not yet; the gaps still open are listed under Security.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="program bluetooth">
+  <h4>Gallium Bluetooth</h4>
+  <ul><li class="has"><b aria-hidden="true">✓</b> Bluetooth</li><li class="has"><b aria-hidden="true">✓</b> Runs only while it is needed</li><li class="not"><b aria-hidden="true">✕</b> Keys or internet</li><li class="not"><b aria-hidden="true">✕</b> Your files</li></ul>
+  <p><strong>If it is hacked:</strong> It could break the connection and see the names of devices nearby, but not read or change what the Trezor and the signer tell each other.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#what-the-trust-model-accepts" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</div>
+</section>
+
+<section id="screenshots" class="band alt">
+<div class="wrap">
+  <h2>Screenshots</h2>
+  <p class="intro">Rendered from the program itself (<code>make shots</code>) with a freshly made demo wallet on a simulated chain: none of these addresses holds real coins.</p>
+  <div class="gallery"><figure class="shot app">
+  <a href="img/history.png" data-lightbox><img class="app-img" src="img/history.png" alt="History" loading="lazy"></a>
+  <figcaption><strong>History</strong> Balance over time, unconfirmed, frozen and watched coins, and 3 000 transactions that scroll without delay.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/review.png" data-lightbox><img class="app-img" src="img/review.png" alt="Review before signing" loading="lazy"></a>
+  <figcaption><strong>Review before signing</strong> Where every coin goes: from Savings, change back to Savings, payment and fee.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/tx.png" data-lightbox><img class="app-img" src="img/tx.png" alt="Transaction flow" loading="lazy"></a>
+  <figcaption><strong>Transaction flow</strong> Inputs, payment, change and fee of any transaction, with QR codes.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/coins.png" data-lightbox><img class="app-img" src="img/coins.png" alt="Coin control" loading="lazy"></a>
+  <figcaption><strong>Coin control</strong> Coins tinted by compartment; freeze, move and spend exactly the coins you choose.</figcaption>
+</figure>
+<figure class="shot signer">
+  <a href="img/signer-hold.png" data-lightbox><img class="signer-img" src="img/signer-hold.png" alt="Gallium Signer" loading="lazy"></a>
+  <figcaption><strong>Gallium Signer</strong> The signer looks like a hardware device: hold ✓ to sign. Offline, no network.</figcaption>
+</figure>
+<figure class="shot signer">
+  <a href="img/signer-multisig.png" data-lightbox><img class="signer-img" src="img/signer-multisig.png" alt="Multisig on the signer" loading="lazy"></a>
+  <figcaption><strong>Multisig on the signer</strong> Which keys sign here, before and after.</figcaption>
+</figure>
+<figure class="shot signer">
+  <a href="img/skin-1-to.png" data-lightbox><img class="signer-img" src="img/skin-1-to.png" alt="Signer skins" loading="lazy"></a>
+  <figcaption><strong>Signer skins</strong> Graphite, Titanium, Signal Orange or Paper.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/send.png" data-lightbox><img class="app-img" src="img/send.png" alt="Send" loading="lazy"></a>
+  <figcaption><strong>Send</strong> Coin choice, fee rate, change split and RBF.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/compartments.png" data-lightbox><img class="app-img" src="img/compartments.png" alt="Compartments" loading="lazy"></a>
+  <figcaption><strong>Compartments</strong> Each compartment with its own colour and balance.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/certificate.png" data-lightbox><img class="app-img" src="img/certificate.png" alt="Server certificates" loading="lazy"></a>
+  <figcaption><strong>Server certificates</strong> A certificate no CA vouches for is never accepted silently.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/new-2-type.png" data-lightbox><img class="app-img" src="img/new-2-type.png" alt="New wallet" loading="lazy"></a>
+  <figcaption><strong>New wallet</strong> One wizard for seeds, keys, watch-only, multisig and hardware wallets.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="features" class="band">
+<div class="wrap">
+  <h2>Features</h2>
+  <p class="intro">A summary; every detail is in <a href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md">FEATURES.md</a>, written from the source code. Items marked <span class="badge next">next release</span> are built but not yet in a release.</p>
+  <section class="area" id="f-wallets">
+  <h3>Wallets</h3>
+  <div class="cards"><article class="feature ">
+  <h4>BIP39 seeds, typed only on the signer </h4>
+  <p>Words typed on the signer in random order with decoy words and its own keyboard; new seeds mix your mouse and keystrokes with the OS&#x27;s randomness. Used accounts of every standard type are found and ticked.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>SLIP-39 shares </h4>
+  <p>Restore from Shamir shares, groups included, with the passphrase.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Electrum seeds </h4>
+  <p>Restore and create Electrum standard and segwit seeds, with their extension; the type is found from the words.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Old Electrum (1.x) seeds, marked legacy </h4>
+  <p>Old Electrum seeds, as words or as hex digits, restore with a clear LEGACY warning before they are kept.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Private keys and sweeps </h4>
+  <p>WIF keys pasted only on the signer; Wallet → Sweep… moves private keys, a brain wallet or a SATSCARD&#x27;s coins into an open wallet.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Watch-only </h4>
+  <p>xpub/ypub/zpub, descriptors and single addresses; watch-only wallets build unsigned PSBTs.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Mainnet, Testnet4, Signet </h4>
+  <p>Each wallet&#x27;s network is fixed when it is made and shown in the title bar; test networks come with public servers.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#status-at-a-glance" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+<section class="area" id="f-hardware-wallets">
+  <h3>Hardware wallets</h3>
+  <div class="cards"><article class="feature ">
+  <h4>Optional signing test </h4>
+  <p>Before you send coins to a new wallet, let its hardware wallet sign a made-up payment back to the wallet: it can never be sent, and shows that the device can spend from it. It is explained first, and runs only if you choose to.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Several Trezor wallets at once </h4>
+  <p>A Trezor&#x27;s standard and passphrase wallets stay open side by side, each passphrase asked once; closing a wallet forgets its session. Old firmware is noticed, and you are asked to update it.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Trezor hidden wallets in the wizard </h4>
+  <p>After reading a Trezor the wizard says whether its passphrase is on, how to turn it on, and how to open another wallet.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Bluetooth support on macOS, with Trezor Safe 7 </h4>
+  <p>Use a Trezor Safe 7 without the cable: a separate small program does the Bluetooth, with no keys and no internet, and what the Trezor and the signer say to each other stays encrypted between them. The wallet wizard has a button for each way, USB and Bluetooth. A small window shows what is connected, with an ✕ that ends it at once.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>TAPSIGNER and SATSCHIP over NFC </h4>
+  <p>On a USB PC/SC reader: accounts, signing, messages and multisig keys; each card&#x27;s certificate chain checked to Coinkite&#x27;s factory root.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tapsigner-and-satscard" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>SATSCARD sweep </h4>
+  <p>Read a SATSCARD without its code, then unseal and sweep it into a wallet.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tapsigner-and-satscard" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Tangem cards and rings </h4>
+  <p>Accounts, signing, messages and multisig keys; any card of a backup set opens the same wallet.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Bluetooth support on Linux, with Trezor Safe 7 </h4>
+  <p>Use a Trezor Safe 7 without the cable, with nothing extra to install. The first time, the signer shows the pairing code: compare it with the one on the Trezor and confirm on both. The program that does the Bluetooth has no keys and no internet and, on most Linux systems, cannot read your files.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Bluetooth support on Windows, with Trezor Safe 7 </h4>
+  <p>Use a Trezor Safe 7 without the cable, with nothing extra to install. The first time, the signer shows the pairing code: compare it with the one on the Trezor and confirm on both.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Clearer help with a Trezor over Bluetooth <span class="badge new">new in 1.1.1</span>
+</h4>
+  <p>The signer marks a Trezor Safe 7 that is ready to pair, tells you when its list of computers is full, and stops asking for the code if you cancel on the Trezor.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Your computer&#x27;s name on the Trezor </h4>
+  <p>A Trezor Safe 7 asks about Gallium on the computer by its name, so you know which one is connecting. Computers paired before keep the name they had.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Camera support on Linux, with Passport </h4>
+  <p>The signer reads Passport&#x27;s QR codes with a USB webcam or a built-in camera, with nothing extra to install. The built-in cameras of many newer laptops do not work.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#foundation-passport-pipe-7" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Camera support on Windows, with Passport </h4>
+  <p>The signer reads Passport&#x27;s QR codes with a USB webcam or a built-in camera, with nothing extra to install.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#foundation-passport-pipe-7" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Devices on or off </h4>
+  <p>Turn off each device, the camera or NFC; what is off never runs. Turning one on is confirmed on the signer.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#hardware-wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+<section class="area" id="f-coin-control">
+  <h3>Coin control</h3>
+  <div class="cards"><article class="feature ">
+  <h4>Compartments </h4>
+  <p>Every address and coin in one compartment, each with its own colour; mixing needs a tick and a confirmation, and the signer&#x27;s policy refuses it too.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#compartments-and-coin-control" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Coin control by default </h4>
+  <p>Choose the coins you spend; automatic selection never crosses a compartment, and others&#x27; unconfirmed payments are not spent unless you allow it.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#compartments-and-coin-control" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Change split and dust freezing </h4>
+  <p>Change can be split into several outputs of uneven random amounts; small incoming coins from others are frozen when first seen.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#compartments-and-coin-control" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+<section class="area" id="f-sending">
+  <h3>Sending</h3>
+  <div class="cards"><article class="feature ">
+  <h4>Fee bumps </h4>
+  <p>Increase the fee or cancel with RBF, or speed up with a child (CPFP), built from the wallet&#x27;s own copy of the transaction.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>PSBT everywhere </h4>
+  <p>Copy and paste PSBTs, sign with another open wallet, load any transaction to preview or cosign; the broadcast txid must match the one computed.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Fee warnings and BIP21 </h4>
+  <p>Warnings above a fee rate and a fee percentage; bitcoin: links fill in the Send form.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Retry failed payments </h4>
+  <p>If sending fails, try again or pick another server. If a server never answered, the payment may still have gone out, so Gallium keeps its coins aside and you don&#x27;t pay twice by accident.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Change you can recover </h4>
+  <p>When you spend, the leftover coins come back to you as change. Gallium keeps them on addresses a wallet restored from your seed words checks, and the signer warns you if they would go further.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#compartments-and-coin-control" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Warning for unsafe addresses </h4>
+  <p>Some new address types have no spending rules in Bitcoin yet, so anyone could take coins sent there. Gallium and the signer warn you before you pay one.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+<section class="area" id="f-servers-and-privacy">
+  <h3>Servers and privacy</h3>
+  <div class="cards"><article class="feature ">
+  <h4>SPV on mainnet </h4>
+  <p>Merkle proofs against a header chain checked from a shipped checkpoint; a failing proof raises an alert naming the server.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#server-trust-model" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Several servers: compare or split </h4>
+  <p>Compare, so no single server can hide a transaction, or split addresses over servers so none sees the whole wallet.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#server-trust-model" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Tor and TLS </h4>
+  <p>TCP, TLS, SOCKS5 and Tor with .onion servers, one Tor circuit per wallet.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#server-trust-model" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Certificates you decide on </h4>
+  <p>A self-signed or unknown certificate is shown in full, as browsers do, and you trust or reject it once or always; Tools → Server certificates lists every decision.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#server-trust-model" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Servers on or off </h4>
+  <p>Turn a server off without removing it.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#server-trust-model" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+<section class="area" id="f-signer">
+  <h3>Signer</h3>
+  <div class="cards"><article class="feature ">
+  <h4>Hold to sign </h4>
+  <p>Every outgoing transaction is reviewed on the signer, whatever signs it; addresses are derived and shown by the signer, never taken from the app.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Spending policy and approval log </h4>
+  <p>Limits per transaction, per 24 hours and on fees, kept in the wallet file and changed only on the signer; every signature is logged before it is released.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Security phrase </h4>
+  <p>Passwords are typed only on the signer, always under your per-installation security phrase.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Self-check </h4>
+  <p>The signer shows what the OS enforces (network, programs, debugging) and which of its locks are on, by name (Seatbelt, seccomp, Landlock, AppArmor); <code>gallium-signer --self-check</code> prints the same.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>The signer can&#x27;t change your other files (Linux) </h4>
+  <p>Linux now lets the signer save only in its own folders and on drives such as USB sticks. Even a hijacked signer could not change your documents or slip in a program that starts with your computer. Needs Linux 6.2 or newer; 5.19 to 6.1 do most of it, and on older ones the signer runs as before and its self-check says so.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>SELinux on Fedora </h4>
+  <p>Where SELinux is on, the packages tell the system what each of the two programs may do: the app cannot open your wallet files, and the signer gets a second lock around it. Either can still ask other programs of the desktop to act for it.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>AppArmor on Ubuntu and Debian </h4>
+  <p>Where AppArmor is on, the packages made with <code>make linux-deb</code> and <code>make linux-rpm</code> tell the system what each of the two programs may do. On Ubuntu the app is kept from your wallet files and the signer from everything it does not need. On Debian 13 it holds less, as that system cannot filter messages between programs.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+<section class="area" id="f-key-storage">
+  <h3>Key storage</h3>
+  <div class="cards"><article class="feature ">
+  <h4>Encrypted wallet files </h4>
+  <p>One JSON file per wallet, sealed under its password with Argon2id and XChaCha20-Poly1305; no database.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#5-storage-cratesstore-cratescore" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Key files on a drive </h4>
+  <p>A seed can live in a key file of its own with its own password, for example on a USB drive; the signer finds it there.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#key-storage" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Backup / use elsewhere </h4>
+  <p>zpub/Zpub for Electrum, descriptors and a Coldcard-style setup file in the Information window.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#key-storage" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+<section class="area" id="f-multisig">
+  <h3>Multisig</h3>
+  <div class="cards"><article class="feature ">
+  <h4>Multisig vaults </h4>
+  <p>sortedmulti behind P2WSH or P2SH-P2WSH, 2 to 15 keys from new seeds, seed words, hardware wallets, public keys or key files.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Import from other wallets </h4>
+  <p>Descriptors, Coldcard-style setup files and BSMS 1.0 records, the first address checked.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Passport as a multisig key </h4>
+  <p>The key read with the camera, the setup shown as QR codes for Passport, signing by QR.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Setup file to microSD </h4>
+  <p>Save a multisig&#x27;s setup file to a mounted card for Passport, Coldcard or Keystone; nothing is ever overwritten.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Setup file from a USB stick or microSD </h4>
+  <p>Import a vault from its setup file: pick the drive and the file, and every key is filled in. Then say which of your devices holds each key; none has to be connected for it. The file holds public keys only.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Existing wallets as keys </h4>
+  <p>An open wallet&#x27;s seed, key file or hardware wallet can give a key to a new multisig vault; the wallet itself stays as it is.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+<section class="area" id="f-builds">
+  <h3>Builds</h3>
+  <div class="cards"><article class="feature ">
+  <h4>Reproducible builds </h4>
+  <p>Two builds of one commit are the same, byte for byte, on computers with the same kind of processor (Intel/AMD or ARM). <code>make verify</code> checks an app, a .dmg or a build folder against your own build; <code>make repro-check</code> builds a commit twice from nothing and compares every file.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Packages checked while you make them </h4>
+  <p>Making a package, the Mac disk image or the Windows programs from a release prints every file and whether it matches the known checksums. If one does not, nothing is made unless you insist.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Known checksums of each release </h4>
+  <p><code>make verify-release</code> builds a release from its tag and tells you whether every file is the expected one. There is a list for Intel/AMD computers and one for ARM.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>One command for every platform </h4>
+  <p>Plain <code>make</code> builds macOS, Linux and Windows in Docker; <code>make macos</code>, <code>make linux</code> and <code>make windows</code> one each.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Packages for Linux </h4>
+  <p><code>make linux-deb</code> for Debian and Ubuntu, <code>make linux-rpm</code> for Fedora and openSUSE: Gallium in the menu with its icon, and access to USB hardware wallets set up.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+<section class="area" id="f-everyday">
+  <h3>Everyday</h3>
+  <div class="cards"><article class="feature ">
+  <h4>Message signing </h4>
+  <p>Sign and verify messages with the software signer and every supported device.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#message-signing" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Settings, redesigned </h4>
+  <p>A sidebar of sections, each a page of cards with a short description per setting.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Accessibility: screen readers and full keyboard use </h4>
+  <p>Every button, tab and list works from the keyboard and has a name a screen reader can say. The signer reads out each new page and what to press; signing takes Enter held down. Help → Keyboard shortcuts lists every key.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Notifications </h4>
+  <p>Hear about incoming payments, confirmed ones you sent, spends this Gallium did not send and security alerts. Off until you turn them on; no wallet names or addresses, amounts only if you want them. A button sends a test one.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+
+</div>
+</section>
+
+<section id="security" class="band alt">
+<div class="wrap">
+  <h2>Security</h2>
+  <p class="intro">How Gallium protects you, and, read straight from the repository, where it does not yet. The design is in <a href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a>.</p>
+  <div class="grid protections"><article class="protection">
+  <h4>Audited against Bitcoin&#x27;s rules</h4>
+  <p>Keys, transactions and signatures are handled by the widely used rust-bitcoin library with libsecp256k1, Bitcoin Core&#x27;s signature library. Gallium&#x27;s own code on top of it went through a deep analysis by an AI model (Claude) against Bitcoin&#x27;s consensus rules, relay policy and BIPs: 22 findings, 19 of them fixed in 1.0.6, two narrowed and one dropped. What is left is public.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/BITCOIN.md#gallium--bitcoin-rules" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="protection">
+  <h4>Signer sandbox</h4>
+  <p>On macOS (Seatbelt) and Linux (seccomp) the signer cannot open internet sockets or start programs; no debugging and no core dumps. Windows does not enforce it yet (see the open issues below).</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="protection">
+  <h4>Every server claim checked</h4>
+  <p>txids computed locally, amounts from verified parents, unconfirmed spends of your coins must be validly signed by your key, amounts above 21 M BTC refused.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#server-trust-model" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="protection">
+  <h4>Every device signature checked</h4>
+  <p>Signatures from hardware wallets are checked against the PSBT&#x27;s own sighash for exactly the reviewed transaction before they are kept.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#hardware-wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="protection">
+  <h4>Hostile input parsed as hostile</h4>
+  <p>Server answers, PSBTs, frames between the two processes, camera codes and NFC cards&#x27; replies are treated as hostile; the parsers are fuzzed.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#8-trust-boundaries" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="protection">
+  <h4>A strict pipe between app and signer</h4>
+  <p>Length-prefixed JSON frames of one expected type, unknown fields refused; any rule break ends the session.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#4-appsigner-protocol-cratespipe" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="protection">
+  <h4>Reproducible builds</h4>
+  <p>Computers with the same kind of processor build one commit to the same bytes, so anyone can check a build against the published source: with <code>make verify-release</code> against the known checksums of a release, or with <code>make verify</code> against a build of your own.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="protection">
+  <h4>Secrets kept short-lived</h4>
+  <p>An open wallet in the app holds public data only; in the signer, decrypted secrets stay session-encrypted until the wallet is locked or closed and are wiped (best effort).</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#secrets-in-memory-cratescoresrcsecretsrs" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+
+  <h3 class="sub" id="hardening">What your system enforces</h3>
+  <p class="intro">Gallium asks the operating system to hold its two programs to strict limits, so a flaw in one of them does less harm. How far that goes differs from system to system: this is what is in place and what is planned. “Not yet” means no work on it has been agreed so far.</p>
+  <table class="hardening">
+  <thead><tr><th>Protection</th><th>macOS</th><th>Linux</th><th>Windows</th></tr></thead>
+  <tbody><tr><th scope="row">The signer cannot reach the internet<span class="explain">Your keys are in a program the system itself keeps offline.</span></th><td data-system="macOS"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
+<td data-system="Linux"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
+<td data-system="Windows"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s3--windows-the-signers-sandbox-is-not-enforced-high">Not yet</a><span class="explain">It has no network code, but Windows would not stop it</span>
+</td>
+</tr>
+<tr><th scope="row">The signer cannot start other programs<span class="explain">So it cannot get another program to go online for it.</span></th><td data-system="macOS"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
+<td data-system="Linux"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
+<td data-system="Windows"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s3--windows-the-signers-sandbox-is-not-enforced-high">Not yet</a></td>
+</tr>
+<tr><th scope="row">The signer can&#x27;t change your other files<span class="explain">It can save only in its own folders and on drives such as USB sticks, so it cannot slip in a program that starts with your computer.</span></th><td data-system="macOS"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s2--a-compromised-signer-can-escape-its-sandbox-through-files-high">Not yet</a></td>
+<td data-system="Linux"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a><span class="explain">Linux 6.2 or newer; 5.19 to 6.1 in part</span>
+</td>
+<td data-system="Windows"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Not yet</a></td>
+</tr>
+<tr><th scope="row">Other programs cannot read the signer&#x27;s memory<span class="explain">Nor attach a debugger to it. An administrator still can.</span></th><td data-system="macOS"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
+<td data-system="Linux"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
+<td data-system="Windows"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Not yet</a></td>
+</tr>
+<tr><th scope="row">A crash writes no memory to disk<span class="explain">No crash file with secrets in it.</span></th><td data-system="macOS"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
+<td data-system="Linux"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
+<td data-system="Windows"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Not yet</a></td>
+</tr>
+<tr><th scope="row">The app is kept away from your wallet files<span class="explain">Should someone take over the app through the internet, the system would keep it from the files. Wallets with a password are encrypted in any case.</span></th><td data-system="macOS"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s1--the-main-app-can-open-the-signers-files-encrypted-ones-stay-sealed-high">Not yet</a></td>
+<td data-system="Linux"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a><span class="explain">with a Gallium package, on Ubuntu with AppArmor on; since 1.0.10 on Fedora with SELinux on</span>
+</td>
+<td data-system="Windows"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s1--the-main-app-can-open-the-signers-files-encrypted-ones-stay-sealed-high">Not yet</a></td>
+</tr>
+</tbody>
+</table>
+
+  <p class="note">Each answer links to its source. To see what holds on your own computer, open the signer's Settings, or run <code>gallium-signer --self-check</code>.</p>
+
+  <h3 class="sub" id="policies">Linux: AppArmor and SELinux</h3>
+  <p class="intro">These parts of Linux hold a program to a list of what it may do. A system normally uses one of the two: Ubuntu and Debian come with AppArmor, Fedora and AlmaLinux with SELinux, but you may have changed that on yours. With a policy for Gallium, the app is kept away from your wallet files, and the signer gets a second lock around it.</p>
+  <ul class="accepted">
+    <li><strong>AppArmor</strong>: the policy is in both packages, and your system loads it if it uses AppArmor. Run <code>make linux-deb</code> or <code>make linux-rpm</code> and install the file it leaves in <code>dist/</code>. To see that it is on, run <code>sudo aa-status</code> and look for <code>gallium</code> and <code>gallium-signer</code> under “enforce mode”. On Debian 13 it holds less than on Ubuntu: that system cannot filter messages between programs, so a taken-over app could ask another program to read the files for it.</li>
+    <li><strong>What was refused</strong>: with auditd installed, <code>sudo ausearch -i -ts today -m AVC | grep gallium</code> lists what AppArmor or SELinux refused Gallium. The signer's self-check tries to make a file in your home folder, to see that it is refused; on newer systems (Linux 6.15) that shows as <code>/home/…/#… (deleted)</code> under <code>sudo ausearch -i -ts today -m 1423</code>, and on Fedora, with the package, in the first list. That is the check working, not an attack.</li>
+    <li><strong>SELinux</strong> (since 1.0.10): the policy is in both packages too, and your system loads it if it uses SELinux. To see that it is on, run <code>gallium-signer --self-check</code>. It is tried on Fedora. A taken-over app cannot open your wallet files there, but, as on Debian 13, it could ask another program to.</li>
+    <li><strong>Without a policy, this lock is missing.</strong> That is so if you start Gallium from the build folder, or your system uses neither AppArmor nor SELinux. Gallium works the same, but the system does not keep the app away from your wallet files. The signer's own limits stay: no internet, no starting other programs and, on Linux 6.2 or newer, no changing your other files.</li>
+  </ul>
+
+  <h3 class="sub">Open security issues</h3>
+  <p class="intro">From <a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md">SECURITY.md</a>. <strong>High</strong> breaks the app/signer separation or the signer's sandbox, <strong>medium</strong> weakens a protection under a stated condition, <strong>low</strong> needs local file access already or only degrades service. Where systems differ, each is listed: “Protected” means against that one issue.</p>
+  <p class="worst"><strong>What these issues cost at worst:</strong> each takes away part of what Gallium adds on top of the typical wallet you know, one program that talks to the network, keeps the files, asks for the password and signs. None leaves Gallium below such a wallet: a compromised app gains what a typical wallet has anyway, encrypted wallets stay sealed under their passwords, and the sandbox gaps are in a sandbox a typical wallet does not have at all. <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#what-the-issues-cost-at-worst" title="Where this comes from in the docs">docs ↗</a>
+</p>
+<table class="issues">
+  <thead><tr><th>Issue</th><th>Area</th><th>What</th><th>Severity</th></tr></thead>
+  <tbody><tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s1--the-main-app-can-open-the-signers-files-encrypted-ones-stay-sealed-high">S1</a></td><td>Process isolation</td><td><strong>The main app can open the signer&#x27;s files; encrypted ones stay sealed</strong><p>The app, the part with the internet, runs as the same user as the signer. If someone took it over, it could open your wallet files. Wallets with a password stay encrypted; those without one could be emptied. Any other program you run can open these files too, as with most wallets on a computer: AppArmor and SELinux hold back only Gallium&#x27;s own app. Against all of them, use a wallet password or a hardware wallet.</p><ul class="where"><li><span class="holds partly">Partly</span> <span>Ubuntu, with a Gallium package (AppArmor) – the app cannot open the files, but can press buttons in other programs</span></li><li><span class="holds partly">Partly</span> <span>Debian 13, with a Gallium package (AppArmor) – the app cannot open the files, but can ask another program to</span></li><li><span class="holds partly">Partly</span> <span>Fedora, with a Gallium package (SELinux) – the app cannot open the files, but for key files on a USB stick or memory card, and can ask another program to</span></li><li><span class="holds no">Not protected</span> <span>Linux with neither AppArmor nor SELinux, or without a Gallium package</span></li><li><span class="holds no">Not protected</span> <span>macOS</span></li><li><span class="holds no">Not protected</span> <span>Windows</span></li></ul></td><td><span class="sev high">high</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s2--a-compromised-signer-can-escape-its-sandbox-through-files-high">S2</a></td><td>Process isolation</td><td><strong>A compromised signer can escape its sandbox through files</strong><p>If someone took over the signer, it could write a file that the system starts at the next login, and that program would have the internet the signer does not have.</p><ul class="where"><li><span class="holds yes">Protected</span> <span>Linux 6.2 or newer (Landlock), or a Gallium package with AppArmor or SELinux</span></li><li><span class="holds partly">Partly</span> <span>Linux 5.19 to 6.1, no AppArmor profile – it can still empty other files</span></li><li><span class="holds no">Not protected</span> <span>Linux older than 5.19, or a newer kernel without Landlock, and no AppArmor profile or SELinux policy</span></li><li><span class="holds no">Not protected</span> <span>macOS</span></li><li><span class="holds no">Not protected</span> <span>Windows – the signer has no sandbox there, see S3</span></li></ul></td><td><span class="sev high">high</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s3--windows-the-signers-sandbox-is-not-enforced-high">S3</a></td><td>Process isolation</td><td><strong>Windows: the signer&#x27;s sandbox is not enforced</strong><p>On Windows nothing but the lack of network code keeps the signer off the internet: the system does not block it, nor other programs from reading its memory.</p><ul class="where"><li><span class="holds no">Not protected</span> <span>Windows</span></li><li><span class="holds yes">Protected</span> <span>macOS</span></li><li><span class="holds yes">Protected</span> <span>Linux</span></li></ul></td><td><span class="sev high">high</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s21--windows-some-linux-gallium-bluetooth-has-no-full-sandbox-medium">S21</a></td><td>Process isolation</td><td><strong>Windows, some Linux: <code>gallium-bluetooth</code> has no full sandbox</strong><p>The small program that does the Bluetooth can use nothing else on macOS and most Linux systems. On Windows, someone who took it over through the radio could do what any program you run can: use the internet and read your files.</p><ul class="where"><li><span class="holds no">Not protected</span> <span>Windows</span></li><li><span class="holds yes">Protected</span> <span>macOS</span></li><li><span class="holds yes">Protected</span> <span>Linux with Landlock (5.19 or newer), or a Gallium package with AppArmor or SELinux</span></li><li><span class="holds partly">Partly</span> <span>other Linux – no internet and no programs, but it can reach your files</span></li></ul></td><td><span class="sev medium">medium</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s4--linux-the-signer-can-reach-d-bus-and-other-local-services-high">S4</a></td><td>Process isolation</td><td><strong>Linux: the signer can reach D-Bus and other local services</strong><p>On Linux the signer has to talk to the desktop. If someone took it over, it could use the same way to ask other programs to act for it, for example to start a program with internet access.</p><ul class="where"><li><span class="holds partly">Partly</span> <span>Ubuntu, with a Gallium package (AppArmor) – it cannot start programs through the system&#x27;s services, but can press buttons in programs that are open</span></li><li><span class="holds no">Not protected</span> <span>Debian 13, with a Gallium package (AppArmor) – its kernel cannot filter these messages</span></li><li><span class="holds partly">Partly</span> <span>Fedora, with a Gallium package (SELinux) – the user&#x27;s systemd starts nothing for it, but it can ask the desktop&#x27;s other programs</span></li><li><span class="holds no">Not protected</span> <span>Linux with neither AppArmor nor SELinux, or without a Gallium package</span></li></ul></td><td><span class="sev high">high</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s5--linux-windows-the-signer-inherits-stray-descriptors-and-handles-medium">S5</a></td><td>Process isolation</td><td><strong>Linux, Windows: the signer inherits stray descriptors and handles</strong><p>Files and connections the app has open can pass to the signer when it starts. An internet connection among them would get around &quot;no network&quot;.</p><ul class="where"><li><span class="holds yes">Protected</span> <span>macOS</span></li><li><span class="holds no">Not protected</span> <span>Linux</span></li><li><span class="holds no">Not protected</span> <span>Windows</span></li></ul></td><td><span class="sev medium">medium</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s19--programs-with-screen-reader-access-can-read-seed-words-off-the-signer-medium">S19</a></td><td>Process isolation</td><td><strong>Programs with screen reader access can read seed words off the signer</strong><p>So that a screen reader can read a window aloud to people who cannot see it, the system lets programs ask for the text in it. A bad program can ask too. While the signer shows or takes your seed words, or shows exported private keys, such a program could copy them, and whoever has them can take the coins. Passwords are not given out, and keys on a hardware wallet never appear there.</p><ul class="where"><li><span class="holds partly">Partly</span> <span>macOS – only programs you allowed under Privacy &amp; Security, Accessibility</span></li><li><span class="holds no">Not protected</span> <span>Linux – any program you run can ask</span></li><li><span class="holds no">Not protected</span> <span>Windows – any program you run can ask</span></li></ul></td><td><span class="sev medium">medium</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s20--programs-with-screen-reader-access-can-change-the-signers-limits-medium">S20</a></td><td>Process isolation</td><td><strong>Programs with screen reader access can change the signer&#x27;s limits</strong><p>The same help for people who cannot use a mouse lets programs press buttons and fill in fields. A bad program could use it in the signer&#x27;s Settings: raise the spending limits you set, or turn on a device or the camera you turned off. It cannot approve a payment: that takes you, on the signer or the hardware wallet.</p><ul class="where"><li><span class="holds partly">Partly</span> <span>macOS – only programs you allowed under Privacy &amp; Security, Accessibility</span></li><li><span class="holds no">Not protected</span> <span>Linux – any program you run can do it</span></li><li><span class="holds no">Not protected</span> <span>Windows – any program you run can do it</span></li></ul></td><td><span class="sev medium">medium</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s9--windows-written-files-get-the-folders-default-permissions-low">S9</a></td><td>Storage</td><td><strong>Windows: written files get the folder&#x27;s default permissions</strong><p>On Windows, wallet and pairing files get the permissions of the folder they are in, not stricter ones.</p></td><td><span class="sev low">low</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s15--a-save-from-the-app-can-crash-the-signer-low">S15</a></td><td>Requests from the app</td><td><strong>A save from the app can crash the signer</strong><p>A taken-over app could make the signer stop. It starts again by itself.</p></td><td><span class="sev low">low</span></td></tr>
+</tbody>
+</table>
+<p class="note">10 open issues, read from <code>SECURITY.md</code> when this page was made. Each stays listed until the code fixes it.</p>
+
+
+  <h3 class="sub">What the trust model accepts</h3>
+  <ul class="accepted"><li><strong>One server can hide transactions</strong> (<code>chain::multi</code>): with one server, or in <em>Split</em> mode (each address asked of one server), that server can leave out its addresses&#x27; transactions. Only <em>Compare</em> with two or more servers prevents it.</li>
+<li><strong>Servers learn addresses</strong>: every address is subscribed in the clear to some server; decoys are off (<code>crates/gui/src/app.rs</code>, <code>decoys_per_address: 0</code>). Tor hides the IP address, not the wallet.</li>
+<li><strong>Test networks have no SPV</strong>: <code>spv::checkpoint</code> returns <code>None</code> off mainnet, so Testnet4/Signet confirmations are the server&#x27;s word (the status line says so).</li>
+<li><strong>Unconfirmed payments are the server&#x27;s word</strong>: shown as unconfirmed, not spent by automatic selection unless Settings allows it.</li>
+<li><strong>Notifications leave Gallium</strong> (<code>crates/gui/src/notify.rs</code>, off by default): the system shows them, on a locked screen too if set so, and may keep them in its own history (on Linux they pass over the session&#x27;s D-Bus): that something came in or went out, when, and with &quot;Show amounts&quot; how much.</li>
+<li><strong>Protection is at rest only</strong>: an unlocked wallet&#x27;s secrets are in the signer&#x27;s memory (session-encrypted, <code>crates/signer/src/vault.rs</code>); hardware wallets are the only keys never on this computer.</li>
+<li><strong>The app and <code>gallium-bluetooth</code> carry a Bluetooth device&#x27;s packets</strong>: they can see their timing and the names of devices nearby, and can stop or break a connection. What the packets say is protected only by the driver&#x27;s own encryption with the device, so only device types that have it belong in the table (<code>crates/bluetooth/src/table.rs</code>). The app has no Bluetooth code, but nothing in its own process keeps it from using the radio (§3: it has no sandbox).</li>
+<li><strong>The app can turn devices off</strong>: a hardware wallet, the camera, NFC or Bluetooth goes off at the app&#x27;s request with nothing shown on the signer (<code>crates/signer/src/device.rs</code>, <code>set_switch</code>); turning one on waits for ✓. Nothing is signed or revealed by it.</li>
+<li><strong>The app chooses how far along change goes</strong>: change goes only to an address of the wallet itself, but the app says how many addresses there are. The signer warns of change more than 20 past the last one used, and does not refuse it (<code>crates/signer/src/device.rs</code>, <code>Device::review</code>; <code>crates/core/src/persist.rs</code>, <code>far_change</code>); each approved payment can move that mark by 20. The coins stay the user&#x27;s and the wallet file finds them; a restore from the seed words alone may need a higher gap limit.</li>
+<li><strong>A TAPSIGNER or a Tangem card signs blind</strong>: neither has a screen and each signs any digest it is given with the right code, so the signer&#x27;s own review is the only check of what it signs, and its addresses cannot be compared on a device (<code>gallium_hw_cktap</code>, <code>gallium_hw_tangem</code>, <code>core::types::has_screen</code>).</li>
+<li><strong>A Tangem card is used as read</strong>: nothing checks that Tangem made it. What it gives is checked against itself: the key it derives must be the one the wallet has, and each signature must verify.</li>
+<li><strong>A SATSCARD&#x27;s unsealed keys pass through this computer</strong>: unsealing hands the slot&#x27;s private key to the signer, which holds it for the sweep like a typed private key.</li>
+</ul>
+</div>
+</section>
+
+<section id="new" class="band">
+<div class="wrap">
+  <h2>What's new</h2>
+  <div class="releases"><article class="release done">
+  <header><h3>Gallium 1.1.1</h3><span class="when">2026-12-29</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">Clearer help with a Trezor over Bluetooth</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.1.0</h3><span class="when">2026-12-28</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">Setup file from a USB stick or microSD</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Bluetooth support on Linux, with Trezor Safe 7</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Bluetooth support on Windows, with Trezor Safe 7</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Your computer&#x27;s name on the Trezor</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Camera support on Linux, with Passport</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Camera support on Windows, with Passport</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">On Windows the signer no longer has a black box around it.</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.12</h3><span class="when">2026-12-27</span></header>
+  <ul><li class="fix"><span class="tag">Fixed</span> <span class="what">Building on Linux no longer stops with <code>ProcessFdQuotaExceeded</code> where Docker lets a program open only 1024 files at first: the build raises that limit itself.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">A release is built and its checksums are added before it gets its tag, so the version you check out already holds the checksums your build is compared with.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">The first build says that it is preparing the build environment, a big download, instead of showing nothing for minutes.</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.11</h3><span class="when">2026-12-27</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">Packages checked while you make them</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.10</h3><span class="when">2026-12-27</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">SELinux on Fedora</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.9</h3><span class="when">2026-12-27</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">The signer can&#x27;t change your other files (Linux)</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">AppArmor on Ubuntu and Debian</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Known checksums of each release</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Packages for Linux</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Notifications</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.8</h3><span class="when">2026-12-25</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">Accessibility: screen readers and full keyboard use</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">On macOS the keyboard goes back to the app when the signer closes, without switching programs by hand.</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.7</h3><span class="when">2026-12-25</span></header>
+  <ul><li class="fix"><span class="tag">Fixed</span> <span class="what">The review before signing and the transaction window show every address in full: in groups of 4, on even lines, never cut off. Labels have their own line.</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.6</h3><span class="when">2026-12-25</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">Trezor hidden wallets in the wizard</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Retry failed payments</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Change you can recover</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Warning for unsafe addresses</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">A locked Trezor with its passphrase on asks for it, instead of opening the standard wallet, and an open wallet&#x27;s passphrase is not asked again when the connection is made anew.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">Payments too large for the network are refused with the reason, and a sweep of too many coins is split.</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.5</h3><span class="when">2026-12-25</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">Bluetooth support on macOS, with Trezor Safe 7</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.4</h3><span class="when">2026-12-24</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">Several Trezor wallets at once</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.3</h3><span class="when">2026-12-23</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">Optional signing test</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">Nested segwit coins can be signed on TAPSIGNER and Tangem: the transaction now carries the script they need.</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.2</h3><span class="when">2026-12-23</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">Existing wallets as keys</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Reproducible builds</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">One command for every platform</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.1</h3><span class="when">2026-12-22</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">Electrum seeds</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Old Electrum (1.x) seeds, marked legacy</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Certificates you decide on</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Servers on or off</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Passport as a multisig key</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Setup file to microSD</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">TAPSIGNER and SATSCHIP over NFC</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">SATSCARD sweep</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Tangem cards and rings</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Devices on or off</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Settings, redesigned</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">TAPSIGNER, SATSCHIP</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">SATSCARD (sweep)</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">Tangem cards and rings</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">Release builds contain no demo mode and no Ledger emulator.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">Changing a wallet&#x27;s password leaves no backup file under the old password.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">A merkle proof that keeps failing is reported as a false claim by the server.</span></li>
+</ul>
+</article>
+<article class="release done">
+  <header><h3>Gallium 1.0.0</h3><span class="when">The first release · 2026-12-20</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">BIP39 seeds, typed only on the signer</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">SLIP-39 shares</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Private keys and sweeps</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Watch-only</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Mainnet, Testnet4, Signet</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Compartments</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Coin control by default</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Change split and dust freezing</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Fee bumps</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">PSBT everywhere</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Fee warnings and BIP21</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">SPV on mainnet</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Several servers: compare or split</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Tor and TLS</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Hold to sign</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Spending policy and approval log</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Security phrase</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Self-check</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Encrypted wallet files</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Key files on a drive</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Backup / use elsewhere</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Multisig vaults</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Import from other wallets</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Message signing</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">Foundation Passport</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">BitBox02</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">Trezor Model One</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">Trezor Model T</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">Trezor Safe 3</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">Trezor Safe 5</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">Trezor Safe 7</span></li>
+<li class="hardware"><span class="tag">Device</span> <span class="what">Ledger Nano S Plus, X, Stax, Flex</span></li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+
+<section id="install" class="band alt">
+<div class="wrap">
+  <h2>Get Gallium</h2>
+  <div class="grid platforms"><article class="platform">
+  <h4>macOS</h4>
+  <p>Apple Silicon, built from source: signed ad hoc for your own Mac, or with a Developer ID of your own for any Mac. The signer runs in a Seatbelt sandbox.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="platform">
+  <h4>Linux</h4>
+  <p>x86-64 and aarch64, built from source. The signer runs under seccomp. NFC readers need pcscd.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="platform">
+  <h4>Windows</h4>
+  <p>x86-64 and aarch64, built from source. The signer&#x27;s network and program sandbox is not enforced on Windows yet.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s3--windows-the-signers-sandbox-is-not-enforced-high" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+
+  <div class="download none">
+  <p>Ready-made builds are not published yet. Build Gallium from the repository as below: one command per platform, everything in Docker.</p>
+</div>
+
+
+  <h3 class="sub" id="build">Build it from the repository</h3>
+  <p>Everything builds in Docker: the host needs only <strong>Docker</strong>, <strong>make</strong> and <strong>git</strong>. No Rust or other toolchain is installed on your machine.</p>
+  <p><strong>Recommended:</strong> get the source with git, check out the tag of a release, and build that. The tag is exactly the released source; without it you build the newest changes, which may not be tested yet.</p>
+  <pre><code>git clone https://github.com/gallium-wallet/gallium.git
+cd gallium
+git checkout v1.1.1
+
+make linux-deb     # Ubuntu, Debian: a package in dist/
+make linux-rpm     # Fedora: a package in dist/
+make macos-dmg     # Mac: dist/Gallium-1.1.1.dmg, for this Mac only
+make windows       # Windows: dist/windows-x86_64/ and dist/windows-aarch64/</code></pre>
+  <p>The build prints every file that goes into a package or the Mac's disk image, and every Windows program, and whether it matches the known checksums of the release:</p>
+  <pre><code>== linux-rpm-x86_64, compared with: Gallium 1.1.1 built on x86, …
+  ok               usr/bin/gallium
+  ok               usr/bin/gallium-signer
+  ok               usr/share/selinux/packages/gallium.cil
+  …
+== linux-rpm-x86_64: every file matches</code></pre>
+  <p>If a file differs, it stops, shows which one, and leaves nothing to install. If you changed the source yourself, add <code>ANYWAY=1</code>.</p>
+  <p>Install the package with <code>sudo apt install ./dist/&lt;file&gt;.deb</code> or <code>sudo dnf install ./dist/&lt;file&gt;.rpm</code>. For a newer version later, run <code>git checkout main</code> and <code>git pull</code>, then check out its tag.</p>
+  <p>All build commands:</p>
+  <pre><code>make            # every platform: all three below
+make macos      # dist/Gallium.app, signed ad hoc for this Mac
+make linux      # dist/linux-x86_64/ and dist/linux-aarch64/
+make windows    # dist/windows-x86_64/ and dist/windows-aarch64/
+make check      # formatting, clippy and the tests</code></pre>
+
+  <div class="grid steps">
+    <article>
+      <h4>macOS: sign it yourself</h4>
+      <p><code>make macos</code> (or <code>make</code>) cross-compiles in Docker, then signs <code>dist/Gallium.app</code> on your Mac with the hardened runtime, <strong>ad hoc</strong>: it runs on that Mac only, and needs nothing but <code>codesign</code>, which comes with macOS. Move it to Applications and open it.</p>
+      <p>With an Apple Developer ID of your own it runs on any Mac:</p>
+      <pre><code>make macos SIGN_IDENTITY="Developer ID Application: …"
+# notarized and stapled too, with a notarytool keychain profile:
+make macos SIGN_IDENTITY="…" NOTARY_PROFILE=&lt;profile&gt;</code></pre>
+      <p>The build ends with the signer's self-check: what macOS enforces on it (no network, no programs, no debugging).</p>
+    </article>
+    <article>
+      <h4>Linux and Windows</h4>
+      <p>Each build folder holds two programs, <code>gallium</code> and <code>gallium-signer</code> (<code>.exe</code> on Windows), and a <code>SHA256SUMS</code>. Keep the two together: the app starts the signer from its own folder.</p>
+      <p>On Linux, card readers need the <code>pcscd</code> service; fontconfig is loaded at run time.</p>
+      <p>On Ubuntu, Debian or Fedora, make a package instead (<code>make linux-deb</code>, <code>make linux-rpm</code>): it sets up the menu entry and USB hardware wallets. What protects you on each system: <a href="#hardening">What your system enforces</a>.</p>
+      <p>Check the signer's sandbox at any time:</p>
+      <pre><code>./gallium-signer --self-check</code></pre>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="verify" class="band">
+<div class="wrap">
+  <h2>Check your build</h2>
+  <p>Builds are reproducible: computers with the same kind of processor turn the same source code into exactly the same programs, down to the last byte. So you can check that your copy is what this source code makes, with nothing added.</p>
+  <h3 class="sub">Compare with the known checksums</h3>
+  <p>Each version below has a list with the checksum of every file, for macOS, Linux and Windows. One command builds that version from its tag in Docker and tells you whether every file matches:</p>
+  <pre><code>make verify-release V=1.1.1
+# only one system, which is faster:
+make verify-release V=1.1.1 ONLY=linux</code></pre>
+  <p>Builds are reproducible: the same release, built on the same kind of processor, gives exactly the same files. Another kind gives slightly different ones, which is why there are two lists. What counts is the computer that <strong>builds</strong>, not the one that runs Gallium: <strong>x86</strong> for Intel and AMD, <strong>arm</strong> for Apple Silicon and other ARM computers. The command picks the right one.</p>
+  <ul class="known"><li>Gallium 1.1.1: <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.1.1-x86.sha256">x86</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.1.1-arm.sha256">arm</a></li></ul>
+
+  <h3 class="sub">Compare two builds</h3>
+  <p>To check a copy of Gallium someone gave you, build the same commit or tag yourself, on the kind of processor it was built on, then:</p>
+  <pre><code>make verify BUILD=/Applications/Gallium.app
+# or a Gallium-….dmg, or a Linux or Windows build folder</code></pre>
+  <p>Code signatures are left out of the comparison, so a signed or notarized app compares with your own. <code>make repro-check</code> builds a commit twice from nothing and compares every file.</p>
+</div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <p><img src="icon.svg" alt="" width="20" height="20"> <strong>Gallium</strong> · GPL-3.0-only · <a href="https://github.com/gallium-wallet/gallium">Source code on GitHub</a></p>
+      <p class="docs">Docs: <a href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md">Features</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md">Security</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md">Hardware runs</a></p>
+      <p class="small">Gallium is a free, non-commercial and independent project. It is not made, endorsed or supported by Foundation, BitBox, Trezor, Ledger, Coinkite, Tangem or any other maker of the hardware it works with. Their names and trademarks belong to them and are used only to say what Gallium works with.</p>
+      <p class="small">This page uses no cookies, no trackers and no outside fonts or scripts. It is generated from the repository's docs.</p>
+    </div>
+    <a class="slint" href="https://slint.dev" title="Gallium's user interface is made with Slint"><img src="img/made-with-slint.svg" alt="Made with Slint" width="141" height="64"></a>
+  </div>
+</footer>
+
+<dialog id="lightbox"><img alt=""><form method="dialog"><button aria-label="Close">✕</button></form></dialog>
+<script src="site.js"></script>
+</body>
+</html>
