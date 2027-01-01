@@ -80,7 +80,7 @@
 </div>
   <h4>Trezor Model One </h4>
   <p class="what">Plug it in and confirm on its screen.</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Trezor Model One (firmware 1.12.1), USB: Gallium e8b3359 on the author&#x27;s Windows PC, worked by Claude over SSH, the author at the device: found, its accounts read, a wallet made and its signing test confirmed on the Trezor. No coins received or sent">✓ Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Tangem card and Trezor Model One: Gallium a61b64d, on the author&#x27;s Mac: a 2 of 2 multisig of the two made in the new wizard, its setup file saved to a memory card, the signing test passed (Wallet → Signing test…). Restored from that file it had the same addresses, but no device was chosen for its keys, so there was no signing test. No coins received or sent">✓ Tested on a real device</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Trezor">Emulator suite</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#trezor" title="Where this comes from in the docs">docs ↗</a>
@@ -146,7 +146,7 @@
 </div>
   <h4>Tangem cards and rings </h4>
   <p class="what">Hold the card or ring on a USB card reader. It has no screen: check on the signer.</p>
-  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Tangem card: Gallium b89c215, the package 1.1.2-5 on Fedora and on Ubuntu, screen readers off on the signer (what was done: not said)">✓ Tested on a real device</a>
+  <div class="statuses"><a class="status real" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md" title="Tangem card and Trezor Model One: Gallium a61b64d, on the author&#x27;s Mac: a 2 of 2 multisig of the two made in the new wizard, its setup file saved to a memory card, the signing test passed (Wallet → Signing test…). Restored from that file it had the same addresses, but no device was chosen for its keys, so there was no signing test. No coins received or sent">✓ Tested on a real device</a>
 </div>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#tangem" title="Where this comes from in the docs">docs ↗</a>
 
@@ -158,8 +158,7 @@
   <div class="grid devices"><article class="device">
   <div class="via"><span class="qr">QR</span>
 </div>
-  <h4>Keycard Shell <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>Keycard Shell </h4>
   <p class="what">Never plugged in: put your Keycard in it; it and the computer read each other&#x27;s QR codes.</p>
   <div class="statuses"><a class="status none" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md#not-yet-run-on-a-real-device" title="">Untested · coming soon</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Keycard Shell">Emulator suite</a>
@@ -182,8 +181,7 @@
   <div class="via"><span class="usb">USB</span>
 <span class="qr">QR</span>
 </div>
-  <h4>Coldcard Mk4, Mk5, Q <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>Coldcard Mk4, Mk5, Q </h4>
   <p class="what">Turn its USB on once in its settings, plug it in and enter its PIN; or carry files on its memory card; or, with a Q, use QR codes. Confirm on its screen.</p>
   <div class="statuses"><a class="status none" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md#not-yet-run-on-a-real-device" title="">Untested · coming soon</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Coldcard">Emulator suite</a>
@@ -205,8 +203,7 @@
 <article class="device">
   <div class="via"><span class="nfc">NFC</span>
 </div>
-  <h4>Keycard <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>Keycard </h4>
   <p class="what">Hold the card on a USB card reader. It has no screen: check on the signer.</p>
   <div class="statuses"><a class="status none" href="https://github.com/gallium-wallet/gallium/blob/main/docs/HARDWARE.md#not-yet-run-on-a-real-device" title="">Untested · coming soon</a>
 <a class="status emu" href="https://github.com/gallium-wallet/gallium/blob/main/docs/TESTS.md#2-hardware-simulators-and-emulators" title="TESTS.md §2: Keycard">Emulator suite</a>
@@ -390,51 +387,119 @@
 <div class="wrap">
   <h2>Screenshots</h2>
   <p class="intro">Rendered from the program itself (<code>make shots</code>) with a freshly made demo wallet on a simulated chain: none of these addresses holds real coins.</p>
-  <div class="gallery"><figure class="shot app">
-  <a href="img/history.png" data-lightbox><img class="app-img" src="img/history.png" alt="History" loading="lazy"></a>
-  <figcaption><strong>History</strong> Balance over time, unconfirmed, frozen and watched coins, and 3 000 transactions that scroll without delay.</figcaption>
+  <p class="worst"><strong>Much easier to read and use since 1.2.1:</strong> sending, receiving, the history, your coins and addresses, compartments, setting up wallets and vaults, backups and the wallet&#x27;s information were all redesigned.</p>
+  <h3 class="sub">Pay and get paid</h3>
+<div class="gallery"><figure class="shot app">
+  <a href="img/send.png" data-lightbox><img class="app-img" src="img/send.png" alt="Send" loading="lazy"></a>
+  <figcaption><strong>Send</strong> <span class="badge new">New look</span>
+ What the payment costs, what comes back and which coins it uses, shown while you fill it in.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/picker.png" data-lightbox><img class="app-img" src="img/picker.png" alt="Choose the coins" loading="lazy"></a>
+  <figcaption><strong>Choose the coins</strong> <span class="badge new">new in 1.2.1</span>
+ Tick the ones to spend and see the new fee and change at once. Only those are spent.</figcaption>
 </figure>
 <figure class="shot app">
   <a href="img/review.png" data-lightbox><img class="app-img" src="img/review.png" alt="Review before signing" loading="lazy"></a>
-  <figcaption><strong>Review before signing</strong> Where every coin goes: from Savings, change back to Savings, payment and fee.</figcaption>
+  <figcaption><strong>Review before signing</strong> <span class="badge new">New look</span>
+ Where every coin goes: from Savings, change back to Savings, payment and fee.</figcaption>
 </figure>
 <figure class="shot app">
-  <a href="img/tx.png" data-lightbox><img class="app-img" src="img/tx.png" alt="Transaction flow" loading="lazy"></a>
-  <figcaption><strong>Transaction flow</strong> Inputs, payment, change and fee of any transaction, with QR codes.</figcaption>
+  <a href="img/receive.png" data-lightbox><img class="app-img" src="img/receive.png" alt="Receive" loading="lazy"></a>
+  <figcaption><strong>Receive</strong> <span class="badge new">New look</span>
+ The address, its QR code and whether it was used, with the ways to check it beside Copy.</figcaption>
 </figure>
 <figure class="shot app">
-  <a href="img/coins.png" data-lightbox><img class="app-img" src="img/coins.png" alt="Coin control" loading="lazy"></a>
-  <figcaption><strong>Coin control</strong> Coins tinted by compartment; freeze, move and spend exactly the coins you choose.</figcaption>
-</figure>
-<figure class="shot signer">
-  <a href="img/signer-hold.png" data-lightbox><img class="signer-img" src="img/signer-hold.png" alt="Gallium Signer" loading="lazy"></a>
-  <figcaption><strong>Gallium Signer</strong> The signer looks like a hardware device: hold ✓ to sign. Offline, no network.</figcaption>
-</figure>
-<figure class="shot signer">
-  <a href="img/signer-multisig.png" data-lightbox><img class="signer-img" src="img/signer-multisig.png" alt="Multisig on the signer" loading="lazy"></a>
-  <figcaption><strong>Multisig on the signer</strong> Which keys sign here, before and after.</figcaption>
-</figure>
-<figure class="shot signer">
-  <a href="img/skin-1-to.png" data-lightbox><img class="signer-img" src="img/skin-1-to.png" alt="Signer skins" loading="lazy"></a>
-  <figcaption><strong>Signer skins</strong> Graphite, Titanium, Signal Orange or Paper.</figcaption>
+  <a href="img/history.png" data-lightbox><img class="app-img" src="img/history.png" alt="History" loading="lazy"></a>
+  <figcaption><strong>History</strong> <span class="badge new">New look</span>
+ What you have, what you can spend now, and what happened in each transaction.</figcaption>
 </figure>
 <figure class="shot app">
-  <a href="img/send.png" data-lightbox><img class="app-img" src="img/send.png" alt="Send" loading="lazy"></a>
-  <figcaption><strong>Send</strong> Coin choice, fee rate, change split and RBF.</figcaption>
+  <a href="img/tx.png" data-lightbox><img class="app-img" src="img/tx.png" alt="A transaction" loading="lazy"></a>
+  <figcaption><strong>A transaction</strong> <span class="badge new">New look</span>
+ What was paid, what came back and the fee, then where every coin went, with QR codes.</figcaption>
+</figure>
+</div>
+<h3 class="sub">Set up a wallet or a vault</h3>
+<div class="gallery"><figure class="shot app">
+  <a href="img/new-hw-3-connect.png" data-lightbox><img class="app-img" src="img/new-hw-3-connect.png" alt="Connect a hardware wallet" loading="lazy"></a>
+  <figcaption><strong>Connect a hardware wallet</strong> <span class="badge new">New look</span>
+ What to do on the device, step by step, with more help folded below.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/new-2-type.png" data-lightbox><img class="app-img" src="img/new-2-type.png" alt="A new wallet" loading="lazy"></a>
+  <figcaption><strong>A new wallet</strong> <span class="badge new">New look</span>
+ The steps are down the side. Each choice says what it is good for.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/new-ms-rule.png" data-lightbox><img class="app-img" src="img/new-ms-rule.png" alt="A multisig vault" loading="lazy"></a>
+  <figcaption><strong>A multisig vault</strong> <span class="badge new">New look</span>
+ First the rule, in plain words: how many keys, and how many must sign.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/new-ms-keys.png" data-lightbox><img class="app-img" src="img/new-ms-keys.png" alt="A card for each key" loading="lazy"></a>
+  <figcaption><strong>A card for each key</strong> <span class="badge new">New look</span>
+ Hardware wallets, new or existing seeds, and other people&#x27;s keys in one vault.</figcaption>
+</figure>
+</div>
+<h3 class="sub">Back up, check and move</h3>
+<div class="gallery"><figure class="shot app">
+  <a href="img/info-overview.png" data-lightbox><img class="app-img" src="img/info-overview.png" alt="What was checked" loading="lazy"></a>
+  <figcaption><strong>What was checked</strong> <span class="badge new">New look</span>
+ Which of a vault&#x27;s keys passed a signing test and when, and whether your saved setup still matches.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/info-backup.png" data-lightbox><img class="app-img" src="img/info-backup.png" alt="What to keep" loading="lazy"></a>
+  <figcaption><strong>What to keep</strong> <span class="badge new">New look</span>
+ What it takes to bring a vault back: its setup, and enough of the keys.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/test-backup.png" data-lightbox><img class="app-img" src="img/test-backup.png" alt="Test a vault&#x27;s backup" loading="lazy"></a>
+  <figcaption><strong>Test a vault&#x27;s backup</strong> <span class="badge new">new in 1.2.1</span>
+ Compare the setup you saved with the open vault.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/info-export-electrum.png" data-lightbox><img class="app-img" src="img/info-export-electrum.png" alt="Moving to another wallet" loading="lazy"></a>
+  <figcaption><strong>Moving to another wallet</strong> <span class="badge new">New look</span>
+ Better instructions, step by step, with the public keys to copy and the addresses to compare.</figcaption>
+</figure>
+</div>
+<h3 class="sub">Your coins, kept apart</h3>
+<div class="gallery"><figure class="shot app">
+  <a href="img/coins-selected.png" data-lightbox><img class="app-img" src="img/coins-selected.png" alt="Coins" loading="lazy"></a>
+  <figcaption><strong>Coins</strong> <span class="badge new">New look</span>
+ Tick the coins you want, see what they add up to, then freeze, assign or spend exactly those.</figcaption>
+</figure>
+<figure class="shot app">
+  <a href="img/address.png" data-lightbox><img class="app-img" src="img/address.png" alt="Addresses" loading="lazy"></a>
+  <figcaption><strong>Addresses</strong> <span class="badge new">New look</span>
+ What each address holds, and what you can do with it.</figcaption>
 </figure>
 <figure class="shot app">
   <a href="img/compartments.png" data-lightbox><img class="app-img" src="img/compartments.png" alt="Compartments" loading="lazy"></a>
-  <figcaption><strong>Compartments</strong> Each compartment with its own colour and balance.</figcaption>
+  <figcaption><strong>Compartments</strong> <span class="badge new">New look</span>
+ What each one holds, and how much of it you can spend now.</figcaption>
+</figure>
+</div>
+<h3 class="sub">The signer, and the servers</h3>
+<div class="gallery"><figure class="shot signer">
+  <a href="img/signer-hold.png" data-lightbox><img class="signer-img" src="img/signer-hold.png" alt="Gallium Signer" loading="lazy"></a>
+  <figcaption><strong>Gallium Signer</strong>  The signer looks like a hardware device: hold ✓ to sign. Offline, no network.</figcaption>
+</figure>
+<figure class="shot signer">
+  <a href="img/signer-multisig.png" data-lightbox><img class="signer-img" src="img/signer-multisig.png" alt="Multisig on the signer" loading="lazy"></a>
+  <figcaption><strong>Multisig on the signer</strong>  Which keys sign here, before and after.</figcaption>
+</figure>
+<figure class="shot signer">
+  <a href="img/skin-1-to.png" data-lightbox><img class="signer-img" src="img/skin-1-to.png" alt="Signer skins" loading="lazy"></a>
+  <figcaption><strong>Signer skins</strong>  Graphite, Titanium, Signal Orange or Paper.</figcaption>
 </figure>
 <figure class="shot app">
   <a href="img/certificate.png" data-lightbox><img class="app-img" src="img/certificate.png" alt="Server certificates" loading="lazy"></a>
-  <figcaption><strong>Server certificates</strong> A certificate no CA vouches for is never accepted silently.</figcaption>
-</figure>
-<figure class="shot app">
-  <a href="img/new-2-type.png" data-lightbox><img class="app-img" src="img/new-2-type.png" alt="New wallet" loading="lazy"></a>
-  <figcaption><strong>New wallet</strong> One wizard for seeds, keys, watch-only, multisig and hardware wallets.</figcaption>
+  <figcaption><strong>Server certificates</strong>  A certificate no CA vouches for is never accepted silently.</figcaption>
 </figure>
 </div>
+
 </div>
 </section>
 
@@ -484,6 +549,13 @@
   <h4>Mainnet, Testnet4, Signet </h4>
   <p>Each wallet&#x27;s network is fixed when it is made and shown in the title bar; test networks come with public servers.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#status-at-a-glance" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>A clearer way to set up any wallet <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>Every new or imported wallet has its steps down the side. Hardware wallets have numbered instructions, seeds and devices a card that says how they stand.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 </div>
@@ -563,36 +635,38 @@
 
 </article>
 <article class="feature ">
-  <h4>Untested devices are marked <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>Untested devices are marked </h4>
   <p>Gallium now tells you, where you choose your hardware wallet, if it was never tried with a real one of that kind, and lists those last. Then start with a small amount: receive it and send it back out first.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#hardware-wallets" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Keycard Shell <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>Keycard Shell </h4>
   <p>Accounts, signing, messages and multisig keys over QR codes, read with the camera; nothing is plugged in. Not tested with a real one yet.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#keycard-shell" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Keycard <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>Keycard </h4>
   <p>Accounts, signing, messages and multisig keys with the card on an NFC reader, its PIN typed on the signer. Taproot with a card of version 4. Not tested with a real one yet.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#keycard" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Coldcard <span class="badge new">new in 1.2.0</span>
+  <h4>Keycard: older cards only if you allow them <span class="badge new">new in 1.2.1</span>
 </h4>
+  <p>Version 3 cards cannot prove that the card taking your PIN is the one that was checked. The signer refuses them unless you accept that in its Settings, and then warns at every PIN.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#keycard" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Coldcard </h4>
   <p>Accounts, signing, messages, addresses on its screen and multisig keys with a Coldcard Mk4, Mk5 or Q on its USB cable; or without any cable, with files on its memory card. Not tested with a real one yet.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#coldcard" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Coldcard Q by QR codes <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>Coldcard Q by QR codes </h4>
   <p>Accounts, signing, messages and multisig keys with nothing plugged in: the Q and the computer read each other&#x27;s screens. Not tested with a real one yet.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#coldcard-q" title="Where this comes from in the docs">docs ↗</a>
 
@@ -637,6 +711,20 @@
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#compartments-and-coin-control" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
+<article class="feature ">
+  <h4>Clearer compartments, coins and addresses <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>See what each compartment holds and what you can do with it. Find a coin or an address by its label, and see what you have selected before you spend it, with a warning if some of it is out of view.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#compartments-and-coin-control" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Sort your coins, set the column widths <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>Click a column&#x27;s title to sort your coins by it, as with your addresses. In the history, addresses and coins, drag a column wider or narrower, as in a file browser.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
 </div>
 </section>
 <section class="area" id="f-sending">
@@ -654,9 +742,22 @@
 
 </article>
 <article class="feature ">
-  <h4>Sign with a memory card <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>Sign with a memory card </h4>
   <p>Save any transaction to a microSD card or USB stick, sign it on a device that reads files, and let Gallium find the signed one and check it. A signed one can be saved too, and loaded on another computer to send it.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>See the payment before you make it <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>While you fill in the Send page, Gallium shows what the payment costs, what comes back to you, how much your balance goes down and which coins it uses.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Change the coins at any point <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>Open the same list of coins from Send or from the review, tick the ones to spend and see the new fee and change at once. Only the coins you tick are spent.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#sending" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
@@ -753,50 +854,43 @@
 
 </article>
 <article class="feature ">
-  <h4>The signer can&#x27;t change your other files (macOS) <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>The signer can&#x27;t change your other files (macOS) </h4>
   <p>macOS now lets the signer save only in its own folders and to key files on drives such as USB sticks. Even a hijacked signer could not change your documents or slip in a program that starts with your computer.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>The signer can&#x27;t have macOS go online for it <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>The signer can&#x27;t have macOS go online for it </h4>
   <p>macOS has services that download and upload for programs. The signer may now ask only the few it needs, for its window, the camera and card readers, so even a hijacked signer could not use one of the others to send your keys out.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>Typing on the signer is kept from listening programs (macOS) <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>Typing on the signer is kept from listening programs (macOS) </h4>
   <p>While you type a password, seed words or a PIN on the signer, macOS keeps the keys from programs that listen to the keyboard. Settings, in the signer and in Gallium, also name the programs that may be listening. macOS does not tell of every kind, such as those that see your screen.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>The way screen readers use can be closed (Linux) <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>The way screen readers use can be closed (Linux) </h4>
   <p>Screen readers read windows aloud, but any program on Linux can use the same way in. The signer now asks once whether you use one. If not, it closes that way, so other programs cannot take your seed words from it like that. On Linux 7.1 or newer a hijacked signer also could not ask other programs to act for it.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>See whether your computer protects itself <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>See whether your computer protects itself </h4>
   <p>Gallium&#x27;s Settings show whether your computer started with Secure Boot, which lets it start only a system that was not tampered with, and on a Mac whether System Integrity Protection is on, which keeps other programs from changing macOS. If one is off, they say where to turn it on.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>The signer starts with nothing of the app&#x27;s <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>The signer starts with nothing of the app&#x27;s </h4>
   <p>A small launcher now starts Gallium&#x27;s programs and connects them. Nothing the app has open, such as an internet connection, can pass to the signer when it starts, on Linux and Windows too.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#1-processes" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 <article class="feature ">
-  <h4>The app is kept from your wallet files (macOS) <span class="badge new">new in 1.2.0</span>
-</h4>
+  <h4>The app is kept from your wallet files (macOS) </h4>
   <p>macOS now holds the app, the part with the internet, to what it needs: its settings, its servers, and payment and wallet setup files on drives such as USB sticks. Even a hijacked app could not open your wallet or key files, look around your documents or start other programs.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden" title="Where this comes from in the docs">docs ↗</a>
 
@@ -846,6 +940,27 @@
 
 </article>
 <article class="feature ">
+  <h4>A vault set up step by step <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>First how many keys and how many must sign, then a card for each key, a review, and last your vault&#x27;s setup file to save or copy, with what you need to restore the vault.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Test your vault&#x27;s backup <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>Pick the setup file you saved or paste the descriptor: Gallium says whether it is the setup of your open vault, or what differs. It does not test the backups of the keys.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>See what you checked, and when <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>A vault&#x27;s Information window lists each device and key file with the day it last passed the signing test, and the day your saved setup last matched.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
   <h4>Import from other wallets </h4>
   <p>Descriptors, Coldcard-style setup files and BSMS 1.0 records, the first address checked.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
@@ -873,6 +988,108 @@
   <h4>Existing wallets as keys </h4>
   <p>An open wallet&#x27;s seed, key file or hardware wallet can give a key to a new multisig vault; the wallet itself stays as it is.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#multisig" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+</div>
+</section>
+<section class="area" id="f-everyday">
+  <h3>Everyday</h3>
+  <div class="cards"><article class="feature ">
+  <h4>Much easier to read and use <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>Sending, receiving, the history, your coins and addresses, compartments, setting up wallets and vaults, backups and the wallet&#x27;s information were all redesigned: one thing at a time, in plain words, with what matters first.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Better instructions for moving to other wallets <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>Gallium is completely open and transparent, and does not lock you in. Choose Sparrow, Electrum, Bitcoin Core or another, and get the steps, the public keys to copy and the first addresses to compare.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#key-storage" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Know what your wallet file gives away <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>Without a password, Gallium says whether whoever finds the file could spend your coins or only see them.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>A clearer History page <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>How much you can spend now, what is still pending, and a chart of the last month, year or everything. Each transaction says what happened: received, sent, or moved between your own compartments.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>A clearer Receive page <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>The address, its QR code and whether it was used are together, with the ways to check it on the signer or your hardware wallet beside Copy. A label stays with the address it was given to.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>How to pay from the other wallet too <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>Public keys only show your coins there. The export page also says what each of your keys needs to pay from it: its words or Shamir shares, or the hardware wallet itself.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>What you need to restore a wallet <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>When you make a wallet, and later in its Information window, Gallium lists what to keep: the words, the passphrase, the path if it is unusual, or for a vault the descriptor and enough of the keys. It shows no secret.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Message signing </h4>
+  <p>Sign and verify messages with the software signer and every supported device.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#message-signing" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Settings, redesigned </h4>
+  <p>A sidebar of sections, each a page of cards with a short description per setting.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>The signer&#x27;s settings, redesigned </h4>
+  <p>They now look like Gallium&#x27;s own: wallet limits, devices, camera and security, each on a page of its own.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Accessibility: screen readers and full keyboard use </h4>
+  <p>Every button, tab and list works from the keyboard and has a name a screen reader can say. The signer reads out each new page and what to press; signing takes Enter held down. Help → Keyboard shortcuts lists every key.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Sweeps start with your default fee </h4>
+  <p>Slow, Normal or Fast, as chosen in Settings: a sweep now starts with it, like a payment.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Copy an address from a transaction </h4>
+  <p>Right-click a coin&#x27;s tile, or open its QR code: the address can be copied, before you sign and later.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Load more addresses <span class="badge new">new in 1.2.1</span>
+</h4>
+  <p>A button below the address list adds the next ten, and watches them for payments.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
+
+</article>
+<article class="feature ">
+  <h4>Notifications </h4>
+  <p>Hear about incoming payments, confirmed ones you sent, spends this Gallium did not send and security alerts. Off until you turn them on; no wallet names or addresses, amounts only if you want them. A button sends a test one.</p>
+  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 </div>
@@ -907,53 +1124,6 @@
   <h4>Packages for Linux </h4>
   <p><code>make linux-deb</code> for Debian and Ubuntu, <code>make linux-rpm</code> for Fedora and openSUSE: Gallium in the menu with its icon, and access to USB hardware wallets set up.</p>
   <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#build-and-release" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-</div>
-</section>
-<section class="area" id="f-everyday">
-  <h3>Everyday</h3>
-  <div class="cards"><article class="feature ">
-  <h4>Message signing </h4>
-  <p>Sign and verify messages with the software signer and every supported device.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#message-signing" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-<article class="feature ">
-  <h4>Settings, redesigned </h4>
-  <p>A sidebar of sections, each a page of cards with a short description per setting.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-<article class="feature ">
-  <h4>The signer&#x27;s settings, redesigned <span class="badge new">new in 1.2.0</span>
-</h4>
-  <p>They now look like Gallium&#x27;s own: wallet limits, devices, camera and security, each on a page of its own.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#signer-trusted-side" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-<article class="feature ">
-  <h4>Accessibility: screen readers and full keyboard use </h4>
-  <p>Every button, tab and list works from the keyboard and has a name a screen reader can say. The signer reads out each new page and what to press; signing takes Enter held down. Help → Keyboard shortcuts lists every key.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-<article class="feature ">
-  <h4>Sweeps start with your default fee </h4>
-  <p>Slow, Normal or Fast, as chosen in Settings: a sweep now starts with it, like a payment.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#wallets" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-<article class="feature ">
-  <h4>Copy an address from a transaction </h4>
-  <p>Right-click a coin&#x27;s tile, or open its QR code: the address can be copied, before you sign and later.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
-
-</article>
-<article class="feature ">
-  <h4>Notifications </h4>
-  <p>Hear about incoming payments, confirmed ones you sent, spends this Gallium did not send and security alerts. Off until you turn them on; no wallet names or addresses, amounts only if you want them. A button sends a test one.</p>
-  <a class="src" href="https://github.com/gallium-wallet/gallium/blob/main/docs/FEATURES.md#history-and-display" title="Where this comes from in the docs">docs ↗</a>
 
 </article>
 </div>
@@ -1029,8 +1199,7 @@
 <td data-system="Linux"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
 <td data-system="Windows"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s3--windows-the-signers-sandbox-is-not-enforced-high">Not yet</a></td>
 </tr>
-<tr><th scope="row">The signer can&#x27;t change your other files<span class="explain">It can save only in its own folders and on drives such as USB sticks, so it cannot slip in a program that starts with your computer.</span></th><td data-system="macOS"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a><span class="badge new">new in 1.2.0</span>
-<span class="explain">On drives only key files</span>
+<tr><th scope="row">The signer can&#x27;t change your other files<span class="explain">It can save only in its own folders and on drives such as USB sticks, so it cannot slip in a program that starts with your computer.</span></th><td data-system="macOS"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a><span class="explain">On drives only key files</span>
 </td>
 <td data-system="Linux"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a><span class="explain">Linux 6.2 or newer; 5.19 to 6.1 in part</span>
 </td>
@@ -1044,8 +1213,7 @@
 <td data-system="Linux"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
 <td data-system="Windows"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Not yet</a></td>
 </tr>
-<tr><th scope="row">The app is kept away from your wallet files<span class="explain">Should someone take over the app through the internet, the system would keep it from the files. Wallets with a password are encrypted in any case.</span></th><td data-system="macOS"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a><span class="badge new">new in 1.2.0</span>
-</td>
+<tr><th scope="row">The app is kept away from your wallet files<span class="explain">Should someone take over the app through the internet, the system would keep it from the files. Wallets with a password are encrypted in any case.</span></th><td data-system="macOS"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a></td>
 <td data-system="Linux"><a class="holds yes" href="https://github.com/gallium-wallet/gallium/blob/main/docs/ARCHITECTURE.md#3-hardening-cratesharden">Yes</a><span class="explain">with a Gallium package, on Ubuntu with AppArmor on; since 1.0.10 on Fedora with SELinux on</span>
 </td>
 <td data-system="Windows"><a class="holds no" href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s1--the-main-app-can-open-the-signers-files-encrypted-ones-stay-sealed-high">Not yet</a></td>
@@ -1078,10 +1246,12 @@
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s19--programs-with-screen-reader-access-can-read-seed-words-off-the-signer-medium">S19</a></td><td>Process isolation</td><td><strong>Programs with screen reader access can read seed words off the signer</strong><p>So that a screen reader can read a window aloud to people who cannot see it, the system lets programs ask for the text in it. A bad program can ask too. While the signer shows or takes your seed words, or shows exported private keys, such a program could copy them, and whoever has them can take the coins. Passwords are not given out, and keys on a hardware wallet never appear there.</p><ul class="where"><li><span class="holds partly">Partly</span> <span>macOS – only programs you allowed under Privacy &amp; Security, Accessibility</span></li><li><span class="holds yes">Protected</span> <span>Linux, screen readers off on the signer (it asks on its first run)</span></li><li><span class="holds no">Not protected</span> <span>Linux, screen readers on, as they are until you choose – any program you run can ask</span></li><li><span class="holds no">Not protected</span> <span>Windows – any program you run can ask</span></li></ul></td><td><span class="sev medium">medium</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s20--programs-with-screen-reader-access-can-change-the-signers-limits-medium">S20</a></td><td>Process isolation</td><td><strong>Programs with screen reader access can change the signer&#x27;s limits</strong><p>The same help for people who cannot use a mouse lets programs press buttons and fill in fields. A bad program could use it in the signer&#x27;s Settings: raise the spending limits you set, or turn on a device or the camera you turned off. It cannot approve a payment this way (but see S22): that takes you, on the signer or the hardware wallet.</p><ul class="where"><li><span class="holds partly">Partly</span> <span>macOS – only programs you allowed under Privacy &amp; Security, Accessibility</span></li><li><span class="holds yes">Protected</span> <span>Linux, screen readers off on the signer – but see S22</span></li><li><span class="holds no">Not protected</span> <span>Linux, screen readers on, as they are until you choose – any program you run can do it</span></li><li><span class="holds no">Not protected</span> <span>Windows – any program you run can do it</span></li></ul></td><td><span class="sev medium">medium</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s22--linux-with-x11-windows-other-programs-can-see-and-work-the-signers-window-high">S22</a></td><td>Process isolation</td><td><strong>Linux with X11, Windows: other programs can see and work the signer&#x27;s window</strong><p>On Linux desktops that use X11 and on Windows, any program you run can see what is on the screen, read what you type and press keys for you, in the signer&#x27;s window too. A bad program could read your password as you type it, or approve a payment by itself. A payment from a hardware wallet still needs you to approve it there, if it has a button for that.</p><ul class="where"><li><span class="holds partly">Partly</span> <span>macOS – only programs you allowed under Privacy &amp; Security; what you type on the signer&#x27;s password, seed word and PIN pages is kept from those that listen to the keyboard</span></li><li><span class="holds yes">Protected</span> <span>Linux with Wayland</span></li><li><span class="holds no">Not protected</span> <span>Linux with X11</span></li><li><span class="holds no">Not protected</span> <span>Windows</span></li></ul></td><td><span class="sev high">high</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s29--a-coldcards-keys-can-come-from-the-app-as-a-file-and-only-comparing-addresses-shows-whose-they-are-medium">S29</a></td><td>Hardware wallets</td><td><strong>A Coldcard&#x27;s keys can come from the app as a file, and only comparing addresses shows whose they are</strong><p>A Coldcard&#x27;s public keys can be read from a file on its memory card. The app, the part with the internet, reads that file and passes its text to the signer. If someone took over the app, it could pass keys of its own. The signer says that they came from a file the app gave, and asks you to compare each first address with the Coldcard: that comparison is what protects you.</p></td><td><span class="sev medium">medium</span></td></tr>
+<tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s30--an-accepted-version-3-keycard-is-not-shown-to-be-the-card-that-takes-the-pin-medium">S30</a></td><td>Hardware wallets</td><td><strong>An accepted version 3 Keycard is not shown to be the card that takes the PIN</strong><p>Version 3 Keycards are turned away unless you accept them in the signer&#x27;s Settings, under &quot;Device quirks&quot;. If you do: the signer&#x27;s check that a card is a genuine Keycard is not tied to the connection the PIN is then sent over. A counterfeit card, or something hidden between the reader and the card, could pass the check by asking a real Keycard to answer it, and then receive your PIN. It needs that hardware at your reader. Version 4 cards are not affected.</p></td><td><span class="sev medium">medium</span></td></tr>
 <tr><td><a href="https://github.com/gallium-wallet/gallium/blob/main/docs/SECURITY.md#s9--windows-written-files-get-the-folders-default-permissions-low">S9</a></td><td>Storage</td><td><strong>Windows: written files get the folder&#x27;s default permissions</strong><p>On Windows, wallet and pairing files get the permissions of the folder they are in, not stricter ones.</p></td><td><span class="sev low">low</span></td></tr>
 </tbody>
 </table>
-<p class="note">9 open issues, read from <code>SECURITY.md</code> when this page was made. Each stays listed until the code fixes it.</p>
+<p class="note">11 open issues, read from <code>SECURITY.md</code> when this page was made. Each stays listed until the code fixes it.</p>
 
 
   <h3 class="sub">What the trust model accepts</h3>
@@ -1092,11 +1262,11 @@
 <li><strong>Notifications leave Gallium</strong> (<code>crates/gui/src/notify.rs</code>, off by default): the system shows them, on a locked screen too if set so, and may keep them in its own history (on Linux they pass over the session&#x27;s D-Bus): that something came in or went out, when, and with &quot;Show amounts&quot; how much.</li>
 <li><strong>Protection is at rest only</strong>: an unlocked wallet&#x27;s secrets are in the signer&#x27;s memory (session-encrypted, <code>crates/signer/src/vault.rs</code>); hardware wallets are the only keys never on this computer.</li>
 <li><strong>The app and <code>gallium-bluetooth</code> carry a Bluetooth device&#x27;s packets</strong>: they can see their timing and the names of devices nearby, and can stop or break a connection. What the packets say is protected only by the driver&#x27;s own encryption with the device, so only device types that have it belong in the table (<code>crates/bluetooth/src/table.rs</code>). The app has no Bluetooth code. On macOS its sandbox also denies it the system&#x27;s Bluetooth service, and the Linux packages&#x27; policies do not give it BlueZ; on Windows, and on Linux without a policy, nothing keeps its process from using the radio (§3).</li>
-<li><strong>The app can turn devices off</strong>: a hardware wallet, the camera, NFC or Bluetooth goes off at the app&#x27;s request with nothing shown on the signer (<code>crates/signer/src/device.rs</code>, <code>set_switch</code>); turning one on waits for ✓. Nothing is signed or revealed by it.</li>
+<li><strong>The app can turn devices off</strong>: a hardware wallet, the camera, NFC or Bluetooth goes off at the app&#x27;s request with nothing shown on the signer (<code>crates/signer/src/device.rs</code>, <code>set_switch</code>); turning one on waits for ✓, and so does turning the screen reader off. Nothing is signed or revealed by it.</li>
 <li><strong>The app chooses how far along change goes</strong>: change goes only to an address of the wallet itself, but the app says how many addresses there are. The signer warns of change more than 20 past the last one used, and does not refuse it (<code>crates/signer/src/device.rs</code>, <code>Device::review</code>; <code>crates/core/src/persist.rs</code>, <code>far_change</code>); each approved payment can move that mark by 20. The coins stay the user&#x27;s and the wallet file finds them; a restore from the seed words alone may need a higher gap limit.</li>
 <li><strong>A TAPSIGNER, a Tangem card or a Keycard signs blind</strong>: none has a screen and each signs any digest it is given with the right code, so the signer&#x27;s own review is the only check of what it signs, and its addresses cannot be compared on a device (<code>gallium_hw_cktap</code>, <code>gallium_hw_tangem</code>, <code>gallium_hw_keycard</code>, <code>core::types::has_screen</code>).</li>
 <li><strong>A Tangem card is used as read</strong>: nothing checks that Tangem made it. What it gives is checked against itself: the key it derives must be the one the wallet has, and each signature must verify.</li>
-<li><strong>A Keycard of version 3 is certified apart from its channel</strong>: its certificate does not cover the key the secure channel is made with, and the pairing password is public, so whoever sits between the signer and the card (the reader, the system&#x27;s smart card service) can pass the certificate on and open a channel of its own on each side, reading the PIN and changing what is signed; a changed signature does not verify (<code>crates/hw-keycard/src/card.rs</code>, <code>Card::genuine</code>, <code>Card::open</code>). Version 4 signs the channel&#x27;s keys with the certified key.</li>
+<li><strong>A Keycard of version 3 is certified apart from its channel</strong>: its certificate does not cover the key the secure channel is made with, and the pairing password is public, so whoever sits between the signer and the card (the reader, the system&#x27;s smart card service) can pass the certificate on and open a channel of its own on each side, reading the PIN and changing what is signed; a changed signature does not verify (<code>crates/hw-keycard/src/card.rs</code>, <code>Card::genuine</code>, <code>Card::open</code>). Version 4 signs the channel&#x27;s keys with the certified key. Version 3 cards are refused unless accepted in the signer&#x27;s Settings (Device quirks).</li>
 <li><strong>A Coldcard&#x27;s USB messages are encrypted, not authenticated</strong> (<code>crates/hw-coldcard/src/link.rs</code>): the encryption used is a stream with the same key both ways and no authentication tag. Whoever reads the cable can work out parts of what is said (public keys, transactions, addresses, messages; never a secret, as none is sent), and whoever sits on it can change bits. A changed transaction is the one its screen shows, and its signatures do not fit; an address it returns is compared with the signer&#x27;s own.</li>
 <li><strong>A SATSCARD&#x27;s unsealed keys pass through this computer</strong>: unsealing hands the slot&#x27;s private key to the signer, which holds it for the sweep like a typed private key.</li>
 </ul>
@@ -1107,6 +1277,34 @@
 <div class="wrap">
   <h2>What's new</h2>
   <div class="releases"><article class="release done">
+  <header><h3>Gallium 1.2.1</h3><span class="when">2027-01-01</span></header>
+  <ul><li class="feature"><span class="tag">New</span> <span class="what">See the payment before you make it</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Change the coins at any point</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">A clearer way to set up any wallet</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">A vault set up step by step</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Test your vault&#x27;s backup</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Much easier to read and use</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Better instructions for moving to other wallets</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Know what your wallet file gives away</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">See what you checked, and when</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Keycard: older cards only if you allow them</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">A clearer History page</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">A clearer Receive page</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">How to pay from the other wallet too</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">What you need to restore a wallet</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Clearer compartments, coins and addresses</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Sort your coins, set the column widths</span></li>
+<li class="feature"><span class="tag">New</span> <span class="what">Load more addresses</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">A transaction&#x27;s window starts with what you want to know: what you received or paid, the change, the fee and what left your wallet. If a payment was replaced or got stuck, it says what that means.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">The Addresses page offered to spend from addresses without coins, and then did nothing. It now offers it only where there is something to spend.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">The line of the balance chart was drawn off its scale, so it did not end at your balance. The balances themselves were right.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">A payment marked &quot;Not seen&quot; stayed marked after a restart until it was confirmed, also when the server had it. The mark now goes as soon as the server has the payment.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">When the network dropped a block with one of your confirmed payments and another payment took its place, the balance came out wrong. It is now right.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">Wallets imported from a hardware wallet now look for old-style (Legacy) accounts too, and every account in a device&#x27;s export is listed, whether or not the ones before it were used.</span></li>
+<li class="fix"><span class="tag">Fixed</span> <span class="what">On Linux, turning the signer&#x27;s screen reader off from the app now has to be confirmed on the signer.</span></li>
+</ul>
+</article>
+<article class="release done">
   <header><h3>Gallium 1.2.0</h3><span class="when">2026-12-30</span></header>
   <ul><li class="feature"><span class="tag">New</span> <span class="what">Sign with a memory card</span></li>
 <li class="feature"><span class="tag">New</span> <span class="what">Untested devices are marked</span></li>
@@ -1317,14 +1515,14 @@
   <p><strong>Recommended:</strong> get the source with git, check out the tag of a release, and build that. The tag is exactly the released source; without it you build the newest changes, which may not be tested yet.</p>
   <pre><code>git clone https://github.com/gallium-wallet/gallium.git
 cd gallium
-git checkout v1.2.0
+git checkout v1.2.1
 
 make linux-deb     # Ubuntu, Debian: a package in dist/
 make linux-rpm     # Fedora: a package in dist/
-make macos-dmg     # Mac: dist/Gallium-1.2.0.dmg, for this Mac only
+make macos-dmg     # Mac: dist/Gallium-1.2.1.dmg, for this Mac only
 make windows       # Windows: dist/windows-x86_64/ and dist/windows-aarch64/</code></pre>
   <p>The build prints every file that goes into a package or the Mac's disk image, and every Windows program, and whether it matches the known checksums of the release:</p>
-  <pre><code>== linux-rpm-x86_64, compared with: Gallium 1.2.0 built on x86, …
+  <pre><code>== linux-rpm-x86_64, compared with: Gallium 1.2.1 built on x86, …
   ok               usr/bin/gallium
   ok               usr/bin/gallium-signer
   ok               usr/share/selinux/packages/gallium.cil
@@ -1367,11 +1565,11 @@ make macos SIGN_IDENTITY="…" NOTARY_PROFILE=&lt;profile&gt;</code></pre>
   <p>Builds are reproducible: computers with the same kind of processor turn the same source code into exactly the same programs, down to the last byte. So you can check that your copy is what this source code makes, with nothing added.</p>
   <h3 class="sub">Compare with the known checksums</h3>
   <p>Each version below has a list with the checksum of every file, for macOS, Linux and Windows. One command builds that version from its tag in Docker and tells you whether every file matches:</p>
-  <pre><code>make verify-release V=1.2.0
+  <pre><code>make verify-release V=1.2.1
 # only one system, which is faster:
-make verify-release V=1.2.0 ONLY=linux</code></pre>
+make verify-release V=1.2.1 ONLY=linux</code></pre>
   <p>Builds are reproducible: the same release, built on the same kind of processor, gives exactly the same files. Another kind gives slightly different ones, which is why there are two lists. What counts is the computer that <strong>builds</strong>, not the one that runs Gallium: <strong>x86</strong> for Intel and AMD, <strong>arm</strong> for Apple Silicon and other ARM computers. The command picks the right one.</p>
-  <ul class="known"><li>Gallium 1.2.0: <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.2.0-x86.sha256">x86</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.2.0-arm.sha256">arm</a></li><li>Gallium 1.1.2: <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.1.2-x86.sha256">x86</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.1.2-arm.sha256">arm</a></li><li>Gallium 1.1.1: <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.1.1-x86.sha256">x86</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.1.1-arm.sha256">arm</a></li></ul>
+  <ul class="known"><li>Gallium 1.2.1: <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.2.1-x86.sha256">x86</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.2.1-arm.sha256">arm</a></li><li>Gallium 1.2.0: <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.2.0-x86.sha256">x86</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.2.0-arm.sha256">arm</a></li><li>Gallium 1.1.2: <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.1.2-x86.sha256">x86</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.1.2-arm.sha256">arm</a></li><li>Gallium 1.1.1: <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.1.1-x86.sha256">x86</a> · <a href="https://github.com/gallium-wallet/gallium/blob/main/checksums/1.1.1-arm.sha256">arm</a></li></ul>
 
   <h3 class="sub">Compare two builds</h3>
   <p>To check a copy of Gallium someone gave you, build the same commit or tag yourself, on the kind of processor it was built on, then:</p>
